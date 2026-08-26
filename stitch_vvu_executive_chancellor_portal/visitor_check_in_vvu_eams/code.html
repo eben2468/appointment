@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Visitor Check-In - VVU EAMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed": "#d6e3ff",
+                        "on-surface": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-dim": "#d8dadd",
+                        "on-primary-fixed": "#071c36",
+                        "tertiary-fixed-dim": "#ecc246",
+                        "inverse-primary": "#b5c7ea",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#503d00",
+                        "tertiary-fixed": "#ffe08e",
+                        "secondary": "#1e5cb5",
+                        "background": "#f7f9fc",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#7587a7",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-background": "#191c1e",
+                        "on-surface-variant": "#44474d",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "surface-bright": "#f7f9fc",
+                        "secondary-container": "#70a2ff",
+                        "on-secondary-container": "#003779",
+                        "primary-container": "#0b1f3a",
+                        "tertiary-container": "#cea72c",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#364764",
+                        "inverse-on-surface": "#eff1f4",
+                        "outline-variant": "#c4c6ce",
+                        "surface": "#f7f9fc",
+                        "on-secondary-fixed": "#001a41",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "tertiary": "#755b00",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-variant": "#e0e3e6",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "primary": "#000615",
+                        "outline": "#75777e",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e6",
+                        "surface-container": "#eceef1",
+                        "surface-tint": "#4d5f7d",
+                        "surface-container-high": "#e6e8eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "container-padding-mobile": "16px",
+                        "container-padding-desktop": "32px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "stack-sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .shadow-level-2 { box-shadow: 0px 4px 12px rgba(11, 31, 58, 0.05); }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col items-center justify-center p-container-padding-mobile md:p-container-padding-desktop">
+<div class="w-full max-w-2xl">
+<!-- Header -->
+<header class="text-center mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg md:font-display-lg md:text-display-lg text-primary-container mb-2">Visitor Check-In</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Enter reference or scan QR code to verify appointment.</p>
+</header>
+<!-- Search / Scan Area -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl p-stack-md mb-stack-lg shadow-level-2">
+<div class="mb-stack-md">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-base" for="reference">Enter Appointment Reference</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-bright border border-surface-variant rounded-lg focus:border-secondary focus:ring-1 focus:ring-secondary font-body-md text-body-md text-on-surface transition-colors outline-none" id="reference" placeholder="e.g., REF-49201" type="text" value="REF-49201"/>
+</div>
+</div>
+<div class="relative flex py-5 items-center">
+<div class="flex-grow border-t border-surface-variant"></div>
+<span class="flex-shrink-0 mx-4 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">or</span>
+<div class="flex-grow border-t border-surface-variant"></div>
+</div>
+<div class="flex flex-col items-center justify-center p-8 border-2 border-dashed border-outline-variant rounded-lg bg-surface-bright cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-4" style="font-variation-settings: 'FILL' 0;">qr_code_scanner</span>
+<p class="font-label-md text-label-md text-on-surface">Scan QR Code</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 text-center">Place the visitor's QR code in front of the scanner.</p>
+</div>
+</div>
+<!-- Lookup Result Card -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl overflow-hidden shadow-level-2 mb-stack-lg transition-all duration-300 opacity-100 translate-y-0" id="result-card">
+<div class="bg-primary-container px-6 py-4 flex justify-between items-center border-b border-surface-variant">
+<h2 class="font-title-lg text-title-lg text-on-primary font-semibold">Appointment Details</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-container mr-1.5"></span>
+                    Verified
+                </span>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Visitor</p>
+<div class="flex items-center">
+<img class="w-10 h-10 rounded-full object-cover mr-3 border border-surface-variant" data-alt="A professional headshot of a businessman in a light corporate setting, wearing a dark navy suit. The lighting is soft and even, highlighting a serious but approachable expression. The background is slightly blurred to keep the focus on the subject. Minimalist and corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZq9dGCoj346gRaa-fMFmBeSQUOTNdPupH6giKlZe9hnTtbzDd25YxD7EjtxkrOdun4gwaYsps4VXHkJ4hNceP_OTkdwMUjnuzqP8RG9TmgLQCXUjPfec1-_O_bVJZNUeKNxugZutEzOwwneEpePmx_EDUMYq6m1ZrTP1F2vP3hGWZWokmor0AFkyKvrWOprCXg57E-xs74G22WdX870FPTlbUQ5DfUTDWOOp3h8T2UQUk99R7vD7Q"/>
+<div>
+<p class="font-body-lg text-body-lg font-medium text-on-surface">Mr. Daniel Owusu</p>
+<p class="font-body-md text-body-md text-on-surface-variant">External Partner</p>
+</div>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Appointment Time</p>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-secondary mr-2" style="font-variation-settings: 'FILL' 0;">schedule</span>
+<p class="font-body-lg text-body-lg text-on-surface">09:30 AM <span class="text-on-surface-variant font-body-md text-body-md ml-1">(Today)</span></p>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Purpose</p>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-variation-settings: 'FILL' 0;">business_center</span>
+<p class="font-body-md text-body-md text-on-surface">Collaboration Discussion</p>
+</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Location</p>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" style="font-variation-settings: 'FILL' 0;">location_on</span>
+<p class="font-body-md text-body-md text-on-surface">VC Office, Main Block</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-bright p-6 border-t border-surface-variant">
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-4 px-6 rounded-lg hover:bg-on-secondary-fixed transition-colors flex items-center justify-center font-semibold">
+<span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 0;">how_to_reg</span>
+                    Check In Visitor
+                </button>
+</div>
+</div>
+<div class="text-center mt-stack-md">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors inline-flex items-center">
+<span class="material-symbols-outlined mr-1 text-sm" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+                Return to Dashboard
+            </button>
+</div>
+</div>
+</body></html>

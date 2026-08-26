@@ -1,0 +1,9 @@
+# Storage is private by default. Only storage/public is web-reachable
+# (and that is served through the front controller with access checks).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

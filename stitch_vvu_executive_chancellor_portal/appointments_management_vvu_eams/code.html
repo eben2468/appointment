@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointments - Executive Office</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#2d3133",
+                      "primary-fixed": "#d6e3ff",
+                      "on-surface": "#191c1e",
+                      "on-secondary": "#ffffff",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-dim": "#d8dadd",
+                      "on-primary-fixed": "#071c36",
+                      "tertiary-fixed-dim": "#ecc246",
+                      "inverse-primary": "#b5c7ea",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#004493",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#503d00",
+                      "tertiary-fixed": "#ffe08e",
+                      "secondary": "#1e5cb5",
+                      "background": "#f7f9fc",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-container": "#7587a7",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-background": "#191c1e",
+                      "on-surface-variant": "#44474d",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "surface-bright": "#f7f9fc",
+                      "secondary-container": "#70a2ff",
+                      "on-secondary-container": "#003779",
+                      "primary-container": "#0b1f3a",
+                      "tertiary-container": "#cea72c",
+                      "error": "#ba1a1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#364764",
+                      "inverse-on-surface": "#eff1f4",
+                      "outline-variant": "#c4c6ce",
+                      "surface": "#f7f9fc",
+                      "on-secondary-fixed": "#001a41",
+                      "secondary-fixed-dim": "#adc7ff",
+                      "tertiary": "#755b00",
+                      "surface-container-low": "#f2f4f7",
+                      "surface-variant": "#e0e3e6",
+                      "primary-fixed-dim": "#b5c7ea",
+                      "primary": "#000615",
+                      "outline": "#75777e",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e6",
+                      "surface-container": "#eceef1",
+                      "surface-tint": "#4d5f7d",
+                      "surface-container-high": "#e6e8eb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "24px",
+                      "stack-lg": "48px",
+                      "container-padding-mobile": "16px",
+                      "container-padding-desktop": "32px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "stack-sm": "12px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        body {
+            background-color: #F5F7FA;
+            color: #191c1e;
+        }
+        .table-row-hover:hover {
+            box-shadow: 0px 4px 12px rgba(11, 31, 58, 0.05);
+            background-color: #ffffff;
+            transform: translateY(-1px);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md bg-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col fixed left-0 top-0 w-[280px] h-screen bg-surface-container-lowest dark:bg-inverse-surface border-r border-outline-variant p-gutter z-20 shadow-[flat no shadows]">
+<div class="flex items-center gap-4 mb-stack-lg">
+<div class="w-12 h-12 rounded-full overflow-hidden shrink-0 border border-outline-variant">
+<img alt="University Crest" class="w-full h-full object-cover" data-alt="A highly detailed crest logo for Valley View University. Prestigious academic style in navy blue and gold on a white background, reflecting an executive administrative tone." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyo1Gm1s5_qYde4j71zzu9VQrAYpskcCb8tCWAR6dlE0sxOKcedLFCxpoj_l1bmH16W-pN-Aj44Tnauu9gMetCv7Q7nU09xdfet8KgaZKpH26gLrm2UkywJTCzSM5JVm4zaSJG-dpMr-aCWzgRTRHkv27ODSQoa7omDLGmREyR7P2o0W56d1nH6eruDn8LjbD4WkbQxm-Cx1z9boM7zlYIwoyti1tlX44ChwzI7-6cfxLF4wY8KW-l"/>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">VVU EAMS</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Executive Office</p>
+</div>
+</div>
+<button class="w-full mb-stack-md py-3 px-4 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined" data-icon="add" style="font-variation-settings: 'FILL' 0;">add</span>
+            New Appointment
+        </button>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md cursor-pointer active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-secondary dark:text-secondary-fixed font-bold bg-secondary-container/10 font-body-md text-body-md cursor-pointer active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+                    Appointments
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md cursor-pointer active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="event_note">event_note</span>
+                    Calendar
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md cursor-pointer active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                    Visitors
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant dark:text-outline-variant hover:text-secondary hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors font-body-md text-body-md cursor-pointer active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-h-screen md:ml-[280px]">
+<!-- TopNavBar -->
+<header class="h-16 bg-surface dark:bg-on-primary-container border-b border-outline-variant dark:border-outline flex items-center justify-between px-container-padding-desktop w-full max-w-[1440px] shadow-[flat no shadows] sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<span class="font-title-lg text-title-lg font-semibold text-primary dark:text-primary-fixed">Executive Appointments</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors w-64" placeholder="Search appointments..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant dark:text-outline-variant hover:text-secondary dark:hover:text-secondary-fixed transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="font-label-md text-label-md text-secondary border border-secondary px-4 py-2 rounded-lg hover:bg-secondary/5 transition-colors hidden sm:block">
+                        Check In Visitor
+                    </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="Vice Chancellor Portrait" class="w-full h-full object-cover" data-alt="A professional headshot of a mature female Vice Chancellor in a tailored navy suit. Bright, clean background, conveying authority and approachability in an academic executive setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1KNDXGPhz7W6uymrOEmOvKKpLNKSNAzn5J2w6QDjqXdkn8ehr0fNVDbhk2HW5gSQH7bN4fsPKoXWX2tFn7PSxvurhZ0jWfNNzhd0LZbxHigQN0UrKKgQrUMWiZj1r7pF74G5jwMQR_CSGEk6prgPXKNlJegRjkBsxAlQz6Wq3CogYLZr27Vl3QMaoy989PSa6teCwHrorlmEd8pPOJPXXm7ihO7wjSgqgyW_9zH0-VfOLQoIi5-yT"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 p-container-padding-desktop max-w-[1440px] w-full mx-auto">
+<!-- Header & Filters -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">Manage Appointments</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">View and manage all upcoming executive schedule entries.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2 font-label-md text-label-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none cursor-pointer">
+<option value="">All Statuses</option>
+<option value="confirmed">Confirmed</option>
+<option value="pending">Pending</option>
+<option value="rescheduled">Rescheduled</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-sm">expand_more</span>
+</div>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant rounded-lg pl-4 pr-10 py-2 font-label-md text-label-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none cursor-pointer">
+<option value="">Today</option>
+<option value="tomorrow">Tomorrow</option>
+<option value="this_week">This Week</option>
+<option value="custom">Custom Range</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant text-sm">expand_more</span>
+</div>
+<button class="flex items-center justify-center p-2 border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors" title="Export List">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(11,31,58,0.02)]">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant bg-surface">
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Reference</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Visitor</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Purpose</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Date &amp; Time</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Category</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold">Status</th>
+<th class="font-label-sm text-label-sm text-on-surface-variant uppercase py-4 px-6 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="table-row-hover bg-surface-container-lowest group">
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface font-medium">APT-2026-00125</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-bold text-xs shrink-0">JM</div>
+<div class="font-body-md text-body-md text-on-surface">Dr. John Mensah</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Annual Research Review</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Oct 24, 2026</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">09:00 AM - 10:30 AM</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container border border-outline-variant text-on-surface-variant">Academic</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-emerald-50 text-emerald-700">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                        Confirmed
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="View Details">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover bg-surface-container-lowest group">
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface font-medium">APT-2026-00126</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-bold text-xs shrink-0">SA</div>
+<div class="font-body-md text-body-md text-on-surface">Sarah Amoah</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Corporate Partnership Pitch</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Oct 24, 2026</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">11:00 AM - 12:00 PM</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container border border-outline-variant text-on-surface-variant">Corporate</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-amber-50 text-amber-700">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Pending
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="View Details">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover bg-surface-container-lowest group">
+<td class="py-4 px-6 font-label-md text-label-md text-on-surface font-medium">APT-2026-00127</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary font-bold text-xs shrink-0">DO</div>
+<div class="font-body-md text-body-md text-on-surface">Prof. David Osei</div>
+</div>
+</td>
+<td class="py-4 px-6 font-body-md text-body-md text-on-surface-variant">Curriculum Committee Briefing</td>
+<td class="py-4 px-6">
+<div class="font-body-md text-body-md text-on-surface">Oct 24, 2026</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">02:00 PM - 03:00 PM</div>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container border border-outline-variant text-on-surface-variant">Internal</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-blue-50 text-blue-700">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                                        Rescheduled
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="View Details">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-secondary transition-colors rounded" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit">edit</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="border-t border-outline-variant bg-surface px-6 py-4 flex items-center justify-between">
+<span class="font-body-md text-body-md text-on-surface-variant">Showing 1 to 3 of 45 appointments</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 border border-outline-variant rounded bg-surface-container-lowest text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors disabled:opacity-50" disabled="">
+                            Previous
+                        </button>
+<button class="px-3 py-1 border border-outline-variant rounded bg-surface-container-lowest text-on-surface-variant hover:text-secondary hover:border-secondary transition-colors">
+                            Next
+                        </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

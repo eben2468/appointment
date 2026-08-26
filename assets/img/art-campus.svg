@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none"
+     preserveAspectRatio="xMidYMax slice" role="presentation" aria-hidden="true">
+  <!-- The University at dusk, drawn rather than photographed: a full-bleed
+       backdrop for the sign-in panel that needs no licence, stays crisp at any
+       size, and is quiet enough to read type over.
+
+       It is built in planes — sky, hills, the tree line, the portico, the
+       forecourt — each a little lighter than the one behind it, so the panel
+       has depth without a photograph's noise. Colours are the institutional
+       navy and gold only. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0A1D36" stop-opacity=".0"/>
+      <stop offset=".55" stop-color="#0A1D36" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#050F1F" stop-opacity=".55"/>
+    </linearGradient>
+
+    <radialGradient id="moon" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#E6CE7C" stop-opacity=".30"/>
+      <stop offset=".45" stop-color="#E6CE7C" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#E6CE7C" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A4D7E" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#2A4D7E" stop-opacity=".10"/>
+    </linearGradient>
+
+    <linearGradient id="pediment" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6CE7C" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#E6CE7C" stop-opacity=".04"/>
+    </linearGradient>
+
+    <linearGradient id="column" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".03"/>
+    </linearGradient>
+
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6CE7C" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#E6CE7C" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050F1F" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#03080F" stop-opacity=".85"/>
+    </linearGradient>
+  </defs>
+
+  <!-- = sky -->
+  <rect width="900" height="1200" fill="url(#sky)"/>
+  <circle cx="712" cy="212" r="240" fill="url(#moon)"/>
+  <circle cx="712" cy="212" r="30" fill="#FBF3DA" fill-opacity=".13"/>
+  <circle cx="712" cy="212" r="18" fill="#FBF3DA" fill-opacity=".10"/>
+
+  <!-- Stars: sparse, unevenly placed, never a grid. -->
+  <g fill="#FFFFFF">
+    <circle cx="118" cy="146" r="1.6" fill-opacity=".38"/>
+    <circle cx="243" cy="92"  r="1.1" fill-opacity=".26"/>
+    <circle cx="336" cy="205" r="1.7" fill-opacity=".32"/>
+    <circle cx="452" cy="122" r="1.2" fill-opacity=".22"/>
+    <circle cx="529" cy="268" r="1.5" fill-opacity=".28"/>
+    <circle cx="618" cy="86"  r="1.3" fill-opacity=".30"/>
+    <circle cx="806" cy="150" r="1.6" fill-opacity=".34"/>
+    <circle cx="861" cy="318" r="1.2" fill-opacity=".24"/>
+    <circle cx="176" cy="330" r="1.3" fill-opacity=".26"/>
+    <circle cx="68"  cy="252" r="1.5" fill-opacity=".30"/>
+    <circle cx="392" cy="42"  r="1.4" fill-opacity=".24"/>
+    <circle cx="742" cy="404" r="1.1" fill-opacity=".20"/>
+  </g>
+
+  <!-- = hills -->
+  <path d="M0 700c118-46 196-62 292-40 84 19 132 52 214 46 78-6 124-40 206-52 78-11 138 2 188 22v524H0z"
+        fill="url(#hillFar)"/>
+  <path d="M0 700c118-46 196-62 292-40 84 19 132 52 214 46 78-6 124-40 206-52 78-11 138 2 188 22"
+        stroke="#8FB3E4" stroke-opacity=".16"/>
+
+  <!-- = tree line -->
+  <g stroke="#9FC0EC" stroke-opacity=".13" fill="none">
+    <path d="M36 786c0-26 14-44 14-44s14 18 14 44"/>
+    <path d="M92 790c0-30 16-50 16-50s16 20 16 50"/>
+    <path d="M792 786c0-28 15-46 15-46s15 18 15 46"/>
+    <path d="M852 792c0-32 17-52 17-52s17 20 17 52"/>
+  </g>
+
+  <!-- = portico -->
+  <!-- The building sits on the horizon, centred and small enough that the
+       copy in front of it always wins. -->
+  <g transform="translate(210 700) scale(.8)" opacity=".8">
+    <!-- ceremonial glow behind the pediment -->
+    <path d="M300 0 0 200h600z" fill="url(#glow)" opacity=".55"/>
+
+    <!-- pediment -->
+    <path d="M60 176 300 66l240 110z" fill="url(#pediment)"/>
+    <path d="M60 176 300 66l240 110" stroke="#E6CE7C" stroke-opacity=".5" stroke-width="1.5"
+          stroke-linejoin="round"/>
+    <path d="M108 176 300 88l192 88" stroke="#FFFFFF" stroke-opacity=".14"/>
+    <circle cx="300" cy="140" r="11" stroke="#E6CE7C" stroke-opacity=".38"/>
+
+    <!-- entablature -->
+    <rect x="70" y="176" width="460" height="12" fill="#E6CE7C" fill-opacity=".22"/>
+    <rect x="70" y="176" width="460" height="12" stroke="#E6CE7C" stroke-opacity=".30"/>
+
+    <!-- columns -->
+    <g>
+      <rect x="104" y="192" width="26" height="150" fill="url(#column)"/>
+      <rect x="176" y="192" width="26" height="150" fill="url(#column)"/>
+      <rect x="248" y="192" width="26" height="150" fill="url(#column)"/>
+      <rect x="326" y="192" width="26" height="150" fill="url(#column)"/>
+      <rect x="398" y="192" width="26" height="150" fill="url(#column)"/>
+      <rect x="470" y="192" width="26" height="150" fill="url(#column)"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-opacity=".10">
+      <path d="M104 192v150M130 192v150M176 192v150M202 192v150M248 192v150M274 192v150
+               M326 192v150M352 192v150M398 192v150M424 192v150M470 192v150M496 192v150"/>
+    </g>
+
+    <!-- the lit doorway, the one warm note in the scene -->
+    <path d="M286 246h28v96h-28z" fill="#E6CE7C" fill-opacity=".20"/>
+    <path d="M286 246h28v96h-28z" stroke="#E6CE7C" stroke-opacity=".30"/>
+
+    <!-- stylobate and steps -->
+    <rect x="70" y="342" width="460" height="10" fill="#E6CE7C" fill-opacity=".16"/>
+    <rect x="52" y="352" width="496" height="9"  fill="#FFFFFF" fill-opacity=".05"/>
+    <rect x="34" y="361" width="532" height="9"  fill="#FFFFFF" fill-opacity=".04"/>
+    <rect x="16" y="370" width="568" height="9"  fill="#FFFFFF" fill-opacity=".03"/>
+
+    <!-- flanking wings, kept faint so the eye stays on the portico -->
+    <g fill="#FFFFFF" fill-opacity=".035" stroke="#FFFFFF" stroke-opacity=".07">
+      <rect x="-104" y="232" width="120" height="110"/>
+      <rect x="584" y="232" width="120" height="110"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-opacity=".07">
+      <path d="M-76 262v52M-44 262v52M-12 262v52M612 262v52M644 262v52M676 262v52"/>
+    </g>
+  </g>
+
+  <!-- = palm trees -->
+  <!-- Two on the near edge, for the campus rather than the institution. -->
+  <g stroke="#CFE0F6" stroke-opacity=".16" fill="none" stroke-linecap="round">
+    <path d="M96 1200V892" stroke-width="4"/>
+    <path d="M96 892c-34-24-64-26-86-14M96 892c34-24 64-26 86-14M96 892c-22-34-24-62-14-84
+             M96 892c22-34 24-62 14-84M96 892c-46 2-70 18-82 38M96 892c46 2 70 18 82 38"/>
+    <path d="M812 1200V938" stroke-width="4"/>
+    <path d="M812 938c-28-20-54-22-72-12M812 938c28-20 54-22 72-12M812 938c-18-28-20-52-12-70
+             M812 938c18-28 20-52 12-70M812 938c-38 2-58 15-68 32M812 938c38 2 58 15 68 32"/>
+  </g>
+
+  <!-- = forecourt -->
+  <path d="M0 1010h900v190H0z" fill="url(#ground)"/>
+
+  <!-- the avenue, drawn in perspective towards the portico -->
+  <g stroke="#CFE0F6" stroke-opacity=".07">
+    <path d="M330 1200 412 1006M570 1200 488 1006"/>
+    <path d="M296 1078h308M256 1140h388"/>
+  </g>
+</svg>

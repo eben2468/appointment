@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Valley View University - Executive Appointment Management System</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#191c1e",
+                      "outline-variant": "#c4c6ce",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#0b1f3a",
+                      "on-primary-fixed-variant": "#364764",
+                      "tertiary-fixed-dim": "#ecc246",
+                      "secondary-fixed-dim": "#adc7ff",
+                      "secondary-container": "#70a2ff",
+                      "on-primary-container": "#7587a7",
+                      "surface-variant": "#e0e3e6",
+                      "surface": "#f7f9fc",
+                      "secondary": "#1e5cb5",
+                      "on-background": "#191c1e",
+                      "surface-container-low": "#f2f4f7",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f7f9fc",
+                      "outline": "#75777e",
+                      "surface-tint": "#4d5f7d",
+                      "primary-fixed": "#d6e3ff",
+                      "on-secondary-container": "#003779",
+                      "background": "#f7f9fc",
+                      "inverse-on-surface": "#eff1f4",
+                      "surface-dim": "#d8dadd",
+                      "surface-container-highest": "#e0e3e6",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed-variant": "#004493",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#241a00",
+                      "on-tertiary-container": "#503d00",
+                      "tertiary": "#755b00",
+                      "error": "#ba1a1a",
+                      "on-surface-variant": "#44474d",
+                      "surface-container": "#eceef1",
+                      "primary": "#000615",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#cea72c",
+                      "on-tertiary-fixed-variant": "#584400",
+                      "tertiary-fixed": "#ffe08e",
+                      "on-primary-fixed": "#071c36",
+                      "surface-container-high": "#e6e8eb",
+                      "primary-fixed-dim": "#b5c7ea",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-secondary-fixed": "#001a41",
+                      "inverse-primary": "#b5c7ea",
+                      "inverse-surface": "#2d3133"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "12px",
+                      "gutter": "24px",
+                      "container-padding-mobile": "16px",
+                      "stack-md": "24px",
+                      "base": "8px",
+                      "stack-lg": "48px",
+                      "container-padding-desktop": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "title-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg-mobile": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "headline-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "title-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "60px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(228, 231, 236, 0.6);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #0b1f3a 0%, #001a41 100%);
+        }
+
+        .gold-accent {
+            color: #ecc246;
+        }
+        
+        .gold-border {
+            border-color: #ecc246;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ecc246;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .step-number {
+            font-size: 80px;
+            font-weight: 800;
+            color: rgba(11, 31, 58, 0.05);
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- Header / Navigation -->
+<header class="bg-surface-container-lowest sticky top-0 z-50 shadow-sm border-b border-outline-variant">
+<div class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop h-20 flex items-center justify-between">
+<div class="flex items-center gap-gutter">
+<!-- University Crest Placeholder -->
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md text-primary tracking-tight">VALLEY VIEW UNIVERSITY</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Office of the Vice-Chancellor</p>
+</div>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex items-center gap-gutter font-label-md text-label-md text-on-surface-variant">
+<a class="nav-link hover:text-primary transition-colors" href="#">About</a>
+<a class="nav-link hover:text-primary transition-colors" href="#">Directory</a>
+<a class="nav-link hover:text-primary transition-colors" href="#">Contact</a>
+<a class="font-label-md text-label-md bg-transparent border border-outline-variant text-on-surface hover:border-secondary hover:text-secondary px-6 py-2 rounded-lg transition-colors ml-4 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">login</span>
+                    Staff Login
+                </a>
+</nav>
+<!-- Mobile Menu Toggle -->
+<button aria-label="Open Menu" class="md:hidden text-primary p-2 rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative w-full min-h-[870px] flex items-center overflow-hidden">
+<!-- Background Image -->
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center object-cover" data-alt="A grand, modern university administrative building interior. The space is vast with high ceilings, large floor-to-ceiling windows letting in natural sunlight. Polished marble floors reflect the light. Professional, prestigious academic atmosphere. Modern minimalist design with subtle gold and deep navy blue architectural accents. Crisp, professional photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDAxZo5ytqSLCIY-LOHhEzqz65DtpCI31ZLzeoQijPx6-JxFxH4x1vKdGEjeZ80ZkWTO_AKAAhnw1ZXEz0sl2JtIJHzW1DqKxfxQPdQrhc7AabwltG-COiWPNb9oGd3URq-jSrQmTlWEGcqB2a_1SmGnp9pBN82yMt3h0Ats8qGegvNtAPCgIyrHBvpu5g6MJyTiSQdc7np48zLIs9npmDAobBBGlSNdx5GpQ5g73I0-cAhNfiMPj50')"></div>
+<!-- Dark Overlay -->
+<div class="absolute inset-0 bg-primary-container/85 backdrop-blur-[2px]"></div>
+</div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+<!-- Hero Content -->
+<div class="col-span-1 lg:col-span-7 py-stack-lg">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-tertiary-fixed-dim/30 bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim font-label-sm text-label-sm mb-stack-md backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+                        EXECUTIVE APPOINTMENT PORTAL
+                    </div>
+<h2 class="font-display-lg text-display-lg text-on-primary mb-stack-md leading-tight">
+                        Request an Appointment <br class="hidden md:block"/> with the <span class="text-tertiary-fixed-dim">Vice-Chancellor</span>
+</h2>
+<p class="font-body-lg text-body-lg text-inverse-primary max-w-2xl mb-stack-lg leading-relaxed">
+                        Submit your appointment request to the Office of the Vice-Chancellor. Your request will be reviewed by the executive administrative team, and you will receive confirmation once a suitable time has been arranged on the official schedule.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-secondary text-on-secondary hover:bg-secondary-container hover:text-on-secondary-container font-label-md text-label-md px-8 py-4 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 shadow-[0_4px_12px_rgba(30,92,181,0.3)] hover:shadow-[0_6px_16px_rgba(30,92,181,0.4)] transform hover:-translate-y-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">event_upcoming</span>
+                            Request an Appointment
+                        </button>
+<button class="bg-transparent border border-outline-variant text-on-primary hover:border-secondary-fixed hover:text-secondary-fixed font-label-md text-label-md px-8 py-4 rounded-lg flex items-center justify-center gap-3 transition-all duration-300 backdrop-blur-sm bg-white/5">
+<span class="material-symbols-outlined text-[20px]">manage_search</span>
+                            Check Appointment Status
+                        </button>
+</div>
+</div>
+<!-- Hero Decorative Card -->
+<div class="hidden lg:block col-span-5 relative">
+<div class="glass-panel p-stack-md rounded-xl relative overflow-hidden transform translate-y-8">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-bl-full blur-2xl"></div>
+<div class="absolute bottom-0 left-0 w-24 h-24 bg-tertiary-fixed-dim/20 rounded-tr-full blur-xl"></div>
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-stack-md border-b border-outline-variant/30 pb-4">
+<div>
+<h3 class="font-title-lg text-title-lg text-primary">Office Hours</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mt-1">Vice-Chancellor's Secretariat</p>
+</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-[32px]">schedule</span>
+</div>
+<ul class="space-y-4 font-body-md text-body-md text-on-surface">
+<li class="flex justify-between items-center">
+<span class="text-on-surface-variant">Monday - Thursday</span>
+<span class="font-medium">08:00 AM - 04:00 PM</span>
+</li>
+<li class="flex justify-between items-center">
+<span class="text-on-surface-variant">Friday</span>
+<span class="font-medium">08:00 AM - 01:00 PM</span>
+</li>
+<li class="flex justify-between items-center text-error pt-2">
+<span class="text-error/80">Weekends &amp; Public Holidays</span>
+<span class="font-medium">Closed</span>
+</li>
+</ul>
+<div class="mt-stack-lg bg-surface p-4 rounded-lg border border-outline-variant/50">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary mt-0.5">info</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant leading-relaxed">
+                                        All appointments are subject to the Vice-Chancellor's availability and may be rescheduled due to urgent university matters.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Section -->
+<section class="py-24 bg-surface relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-fixed/30 via-surface to-surface z-0"></div>
+<div class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop relative z-10">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">How It Works</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        The appointment process is designed to ensure efficient scheduling and proper preparation for all meetings with the Vice-Chancellor.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter relative">
+<!-- Connecting Line (Desktop) -->
+<div class="hidden lg:block absolute top-12 left-[10%] right-[10%] h-[1px] bg-outline-variant z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 group">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md h-full hover:shadow-[0_12px_32px_rgba(11,31,58,0.08)] transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+<span class="step-number">01</span>
+<div class="w-12 h-12 bg-primary-container text-on-primary rounded-full flex items-center justify-center mb-stack-sm mx-auto lg:mx-0 shadow-md ring-4 ring-surface">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">edit_document</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2 text-center lg:text-left">Submit Request</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center lg:text-left">
+                                Fill out the digital request form detailing the purpose, urgency, and proposed dates for your meeting.
+                            </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 group">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md h-full hover:shadow-[0_12px_32px_rgba(11,31,58,0.08)] transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+<span class="step-number">02</span>
+<div class="w-12 h-12 bg-surface text-secondary border border-outline-variant rounded-full flex items-center justify-center mb-stack-sm mx-auto lg:mx-0 shadow-sm ring-4 ring-surface group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">rule</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2 text-center lg:text-left">Review</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center lg:text-left">
+                                The secretariat reviews your request against the Vice-Chancellor's schedule and university priorities.
+                            </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 group">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md h-full hover:shadow-[0_12px_32px_rgba(11,31,58,0.08)] transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+<span class="step-number">03</span>
+<div class="w-12 h-12 bg-surface text-secondary border border-outline-variant rounded-full flex items-center justify-center mb-stack-sm mx-auto lg:mx-0 shadow-sm ring-4 ring-surface group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2 text-center lg:text-left">Confirmation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center lg:text-left">
+                                You will receive an official notification confirming the scheduled date, time, and format of the meeting.
+                            </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 group">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md h-full hover:shadow-[0_12px_32px_rgba(11,31,58,0.08)] transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+<span class="step-number">04</span>
+<div class="w-12 h-12 bg-surface text-secondary border border-outline-variant rounded-full flex items-center justify-center mb-stack-sm mx-auto lg:mx-0 shadow-sm ring-4 ring-surface group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined">handshake</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2 text-center lg:text-left">Meet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-center lg:text-left">
+                                Attend the scheduled appointment. Please arrive at least 10 minutes prior to your confirmed time.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-primary-container text-on-primary py-12 border-t border-on-primary-fixed-variant">
+<div class="max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-on-primary/10 flex items-center justify-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h4 class="font-title-lg text-title-lg">Valley View University</h4>
+<p class="font-label-sm text-label-sm text-inverse-primary">Executive Appointment Management System</p>
+</div>
+</div>
+<div class="text-center font-label-md text-label-md text-inverse-primary">
+<p>© 2024 Valley View University. All rights reserved.</p>
+</div>
+<div class="flex justify-end gap-4 font-label-md text-label-md">
+<a class="text-inverse-primary hover:text-tertiary-fixed-dim transition-colors" href="#">Privacy Policy</a>
+<a class="text-inverse-primary hover:text-tertiary-fixed-dim transition-colors" href="#">Support</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

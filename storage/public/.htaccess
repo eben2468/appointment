@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+# storage/public — the one branch of storage/ the browser may read.
+#
+# storage/.htaccess denies the whole tree. Branding images and QR codes live
+# here and are requested directly by the browser (the root rewrite serves them
+# as static files), so this re-grants read access for this folder only.
+# ---------------------------------------------------------------------------
+
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+# Nothing in an upload folder is ever executable, whatever its name.
+<FilesMatch "\.(php|phtml|php[0-9]|phps|phar|cgi|pl|py|sh|asp|aspx|jsp)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+Options -Indexes -ExecCGI
+RemoveHandler .php .phtml .phar
+AddType text/plain .php .phtml

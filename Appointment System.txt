@@ -1,0 +1,2124 @@
+# MASTER DEVELOPMENT PROMPT
+
+## VVU Executive Appointment Management System (EAMS)
+
+You are a senior full-stack software architect, UI/UX designer, database engineer, security engineer, and software developer.
+
+Your task is to design and build a **complete, production-ready Executive Appointment Management System** from scratch for the **Office of the Vice-Chancellor of Valley View University (VVU), Ghana**.
+
+The system will be used primarily by the **Secretary to the Vice-Chancellor**, the **Vice-Chancellor**, and members of the public/staff who need to request appointments.
+
+This is NOT a basic appointment-booking website.
+
+It must be a sophisticated, secure, elegant, highly usable **Executive Appointment & Scheduling Management System** designed specifically for a university Vice-Chancellor's office.
+
+---
+
+# 1. CORE OBJECTIVE
+
+Build a system that allows:
+
+1. Members of the public, staff, students, organizations, and other stakeholders to request appointments with the Vice-Chancellor.
+2. The Secretary to receive, review, approve, decline, reschedule, cancel, and manage appointment requests.
+3. The Vice-Chancellor to view their schedule and appointment information through a clean executive dashboard.
+4. The system to intelligently manage availability and prevent double-booking.
+5. Visitors to receive professional appointment confirmations and reminders.
+6. The Secretary to manage visitors, meeting rooms, follow-ups, notes, check-ins, and reports.
+7. The system to maintain complete audit trails.
+8. The system to be secure enough for an executive university office.
+9. The interface to feel like a premium human-designed enterprise product rather than an AI-generated dashboard.
+
+---
+
+# 2. IMPORTANT DEVELOPMENT RULE
+
+DO NOT build a superficial demo.
+
+Build a REAL, FULLY FUNCTIONAL APPLICATION.
+
+Every major button, form, menu, filter, modal, dashboard card, calendar action, notification action, authentication feature, report, and database operation must actually work.
+
+Do not create fake statistics.
+
+Do not create fake API integrations.
+
+Do not use placeholder functionality where real functionality can reasonably be implemented.
+
+If an external service requires credentials, implement the integration architecture properly and provide a clear configuration section for the credentials.
+
+---
+
+# 3. TECHNOLOGY STACK
+
+Use the following stack unless there is a very strong technical reason to change it:
+
+### Backend
+
+* PHP 8.2+
+* MySQL 8+
+* PDO
+* REST-style internal endpoints where appropriate
+
+### Frontend
+
+* HTML5
+* Tailwind CSS
+* Modern JavaScript
+* AJAX / Fetch API
+* FullCalendar for calendar functionality
+* Chart.js for analytics
+
+### Libraries
+
+Use mature libraries where they genuinely improve the system.
+
+Recommended:
+
+* FullCalendar
+* Chart.js
+* SweetAlert2
+* Lucide Icons
+* Dompdf
+* PhpSpreadsheet
+* PHPMailer
+
+Avoid unnecessary dependencies.
+
+The application should work well on standard PHP/MySQL hosting.
+
+---
+
+# 4. DESIGN PHILOSOPHY
+
+THIS IS EXTREMELY IMPORTANT.
+
+The UI MUST NOT LOOK AI-GENERATED.
+
+Do NOT create the common generic AI dashboard style consisting of:
+
+* excessive rounded cards
+* huge gradients
+* random glowing effects
+* excessive glassmorphism
+* excessive purple/blue gradients
+* giant icons everywhere
+* excessive floating elements
+* meaningless statistics
+* excessive animations
+* repetitive card layouts
+* overly futuristic interfaces
+* childish illustrations
+
+Instead, design the application like a professional product created by an experienced human product designer for a prestigious university.
+
+The visual language should communicate:
+
+* Authority
+* Trust
+* Professionalism
+* Academic excellence
+* Executive quality
+* Calmness
+* Efficiency
+* Elegance
+
+Think of the quality level of a premium executive scheduling platform.
+
+---
+
+# 5. BRANDING
+
+The application is for:
+
+VALLEY VIEW UNIVERSITY
+
+Office of the Vice-Chancellor
+
+Use a professional VVU-inspired visual identity.
+
+Primary colors should be based around:
+
+* Deep university blue
+* White
+* Subtle gold/accent color
+
+Do not overuse colors.
+
+Use color mainly for:
+
+* Status
+* Important actions
+* Navigation
+* Highlights
+* Notifications
+
+Maintain excellent contrast and accessibility.
+
+Allow branding elements such as:
+
+* University logo
+* Office of the Vice-Chancellor
+* System name
+
+to be configurable from Settings.
+
+DO NOT invent an official VVU logo if one is not provided.
+
+Use a clearly marked logo placeholder that can be replaced through Settings.
+
+---
+
+# 6. HUMANIZED UI/UX
+
+The application should feel designed by a real person who understands how a Secretary works.
+
+Prioritize:
+
+* clarity
+* speed
+* hierarchy
+* readability
+* minimal clicks
+* meaningful labels
+* sensible spacing
+* practical workflows
+
+Avoid technical language where a normal office user would not understand it.
+
+For example:
+
+Instead of:
+
+"Execute Appointment State Transition"
+
+use:
+
+"Approve Appointment"
+
+Instead of:
+
+"Initialize Visitor Entity"
+
+use:
+
+"Add Visitor"
+
+Instead of:
+
+"Create Scheduling Record"
+
+use:
+
+"Schedule Appointment"
+
+---
+
+# 7. ANIMATIONS
+
+Use animations carefully.
+
+The system should feel alive but professional.
+
+Include subtle:
+
+* page transitions
+* fade-in effects
+* slide transitions
+* hover effects
+* button feedback
+* modal animations
+* dropdown animations
+* notification animations
+* calendar transitions
+* loading skeletons
+* success animations
+* smooth sidebar transitions
+
+DO NOT animate everything.
+
+Animations must improve usability rather than distract the user.
+
+Use CSS transitions and lightweight JavaScript.
+
+Respect:
+
+prefers-reduced-motion
+
+for accessibility.
+
+---
+
+# 8. RESPONSIVE DESIGN
+
+The application must be fully responsive.
+
+Support:
+
+* Desktop
+* Laptop
+* Tablet
+* Android phones
+* iPhones
+
+Do not simply shrink the desktop interface.
+
+Actually redesign the interaction for mobile.
+
+For example, on mobile:
+
+* Sidebar becomes a drawer
+* Tables become responsive cards
+* Calendar becomes easier to navigate
+* Actions become accessible buttons
+* Appointment details become stacked sections
+* Forms become single-column
+* Dashboard cards become scrollable or stacked
+
+The Secretary must be able to manage appointments from a smartphone.
+
+---
+
+# 9. USER ROLES
+
+Implement Role-Based Access Control.
+
+Create at least:
+
+### SUPER ADMIN
+
+Can:
+
+* Manage users
+* Manage roles
+* Manage permissions
+* Manage settings
+* Manage appointment categories
+* Manage departments
+* Manage meeting rooms
+* View audit logs
+* Manage notification templates
+* Configure system
+
+### SECRETARY
+
+Main operational user.
+
+Can:
+
+* View dashboard
+* Manage appointment requests
+* Approve appointments
+* Decline appointments
+* Reschedule appointments
+* Cancel appointments
+* Create appointments
+* Manage visitors
+* Manage calendar
+* Manage availability
+* Block dates/times
+* Manage meeting rooms
+* Manage notifications
+* Manage check-ins
+* Add meeting notes
+* Manage follow-ups
+* Generate reports
+
+### VICE-CHANCELLOR
+
+Executive dashboard.
+
+Can:
+
+* View today's appointments
+* View upcoming appointments
+* View appointment details
+* View visitor information
+* Approve/decline if permitted
+* Add notes
+* Mark appointments completed
+* View calendar
+* Create private events
+* Block availability
+* View reports relevant to their office
+
+Keep the VC interface simpler than the Secretary interface.
+
+### STAFF / INTERNAL USER
+
+Can:
+
+* Request appointments
+* View their own appointment requests
+* View appointment status
+* Cancel requests where permitted
+* View confirmations
+
+### PUBLIC VISITOR
+
+Does not necessarily need a permanent account.
+
+Can:
+
+* Request appointment
+* Check appointment status
+* Receive confirmation
+* Receive reminders
+* Reschedule where allowed
+* Cancel where allowed
+
+---
+
+# 10. PUBLIC APPOINTMENT PORTAL
+
+Create a beautiful public-facing appointment portal.
+
+Possible route:
+
+/appointment
+
+The page should contain:
+
+### Header
+
+VALLEY VIEW UNIVERSITY
+
+Office of the Vice-Chancellor
+
+### Hero
+
+"Request an Appointment"
+
+Subheading:
+
+"Submit a request to meet with the Vice-Chancellor. Your request will be reviewed by the Office of the Vice-Chancellor."
+
+Primary button:
+
+"Request an Appointment"
+
+Secondary action:
+
+"Check Appointment Status"
+
+---
+
+# 11. APPOINTMENT REQUEST FORM
+
+Create a multi-step form rather than one enormous form.
+
+### STEP 1 — About You
+
+Fields:
+
+* Full Name
+* Email
+* Phone
+* Organization
+* Position/Title
+* Country
+* Address
+
+### STEP 2 — Appointment Details
+
+Fields:
+
+* Appointment Category
+* Purpose
+* Detailed Description
+* Preferred Date
+* Preferred Time
+* Alternative Date
+* Alternative Time
+* Duration
+* Number of Visitors
+* Meeting Mode
+
+Meeting mode:
+
+* Physical
+* Virtual
+* Telephone
+
+### STEP 3 — Additional Information
+
+Allow:
+
+* Supporting document
+* Additional notes
+
+### STEP 4 — Review
+
+Show everything entered before submission.
+
+### STEP 5 — Confirmation
+
+Generate an appointment request reference such as:
+
+APT-2026-000123
+
+Show:
+
+"Your appointment request has been received."
+
+---
+
+# 12. APPOINTMENT CATEGORIES
+
+Create a database-driven category system.
+
+Default categories:
+
+* Academic Matters
+* Administrative Matters
+* Student Matters
+* Staff Matters
+* Partnership / Collaboration
+* Government / Official Visit
+* Corporate Meeting
+* International Relations
+* Research
+* Community Engagement
+* Media Engagement
+* Personal / Private
+* Other
+
+Allow administrators to add, edit, deactivate, and reorder categories.
+
+---
+
+# 13. AVAILABILITY ENGINE
+
+Build a proper availability system.
+
+The system must understand:
+
+* Working hours
+* Available hours
+* Unavailable hours
+* Existing appointments
+* Blocked periods
+* Holidays
+* Leave
+* Recurring meetings
+* Private appointments
+* Meeting duration
+* Buffer time
+
+Never allow double-booking.
+
+Before displaying appointment times, check actual availability.
+
+Public visitors must NEVER see private appointment details.
+
+They should only see:
+
+Available
+
+or
+
+Unavailable
+
+---
+
+# 14. SECRETARY DASHBOARD
+
+Create a premium executive administrative dashboard.
+
+Header:
+
+"Good Morning, [Name]"
+
+Date:
+
+"Monday, 17 August 2026"
+
+Include:
+
+### Overview
+
+* Today's Appointments
+* Pending Requests
+* Confirmed Appointments
+* Upcoming
+* Cancelled
+* Follow-ups Due
+
+### Today's Schedule
+
+Create a visually elegant timeline.
+
+Example:
+
+08:00 AM
+Management Meeting
+VC Boardroom
+
+09:30 AM
+Meeting with Dean
+VC Office
+
+11:00 AM
+External Guest
+VC Office
+
+12:00 PM
+Unavailable
+
+02:30 PM
+Student Delegation
+Conference Room
+
+Allow clicking an appointment to open its details.
+
+---
+
+# 15. CALENDAR
+
+Implement FullCalendar.
+
+Support:
+
+* Day
+* Week
+* Month
+* List/Agenda
+
+Allow:
+
+* Drag and drop
+* Rescheduling
+* Creating appointments
+* Viewing details
+* Blocking time
+* Creating private events
+
+Use clear appointment statuses.
+
+Statuses:
+
+* Pending
+* Confirmed
+* Declined
+* Cancelled
+* Rescheduled
+* Completed
+* No-show
+
+---
+
+# 16. APPOINTMENT DETAILS
+
+Create a polished appointment detail page/modal.
+
+Display:
+
+Appointment Reference
+
+Visitor:
+
+* Full name
+* Organization
+* Position
+* Phone
+* Email
+
+Appointment:
+
+* Date
+* Time
+* Duration
+* Category
+* Purpose
+* Mode
+* Location
+* Number of visitors
+* Status
+
+Actions:
+
+* Approve
+* Decline
+* Reschedule
+* Cancel
+* Send Message
+* Check In
+* Mark Completed
+* Add Note
+* Add Follow-Up
+
+---
+
+# 17. RESCHEDULING
+
+Implement a proper rescheduling workflow.
+
+Secretary selects:
+
+"Reschedule"
+
+System shows available slots.
+
+Secretary selects a new date/time.
+
+System records:
+
+* Original date/time
+* New date/time
+* Person who changed it
+* Reason
+* Timestamp
+
+Notify the visitor automatically.
+
+Allow the Secretary to include a message.
+
+---
+
+# 18. APPOINTMENT APPROVAL
+
+When a request is submitted:
+
+Status = PENDING
+
+Secretary receives:
+
+"New Appointment Request"
+
+Secretary can:
+
+APPROVE
+
+DECLINE
+
+REQUEST MORE INFORMATION
+
+SUGGEST ALTERNATIVE TIME
+
+The visitor receives the appropriate notification.
+
+---
+
+# 19. VISITOR MANAGEMENT
+
+Create a dedicated Visitors module.
+
+Visitor profile:
+
+* Full Name
+* Organization
+* Position
+* Email
+* Phone
+* Country
+* Address
+* Notes
+* Total Appointments
+* Completed Appointments
+* Cancelled Appointments
+* Last Visit
+* Upcoming Appointment
+
+Automatically recognize returning visitors.
+
+If a visitor enters an existing email/phone:
+
+"Existing visitor found."
+
+Allow the system to prefill their information.
+
+---
+
+# 20. MEETING ROOM MANAGEMENT
+
+Create:
+
+Meeting Rooms
+
+Each room has:
+
+* Name
+* Location
+* Capacity
+* Facilities
+* Availability
+* Status
+
+Examples:
+
+* VC Office
+* VC Boardroom
+* Senate Conference Room
+* Council Chamber
+* Conference Room A
+* Conference Room B
+* Virtual Meeting
+
+Prevent double-booking of rooms.
+
+---
+
+# 21. PRIVATE APPOINTMENTS
+
+Implement confidential/private appointments.
+
+A private appointment should display to normal users as:
+
+🔒 Private Appointment
+
+Only authorized users can see the details.
+
+Use proper access control at the backend level.
+
+Do not rely on hiding elements in the frontend.
+
+---
+
+# 22. RECURRING APPOINTMENTS
+
+Support:
+
+* Daily
+* Weekly
+* Monthly
+* Custom recurrence
+
+Examples:
+
+Weekly Management Meeting
+
+Monthly Board Meeting
+
+Every Wednesday Senate Meeting
+
+Allow editing:
+
+* This occurrence
+* This and future occurrences
+* Entire series
+
+---
+
+# 23. BLOCKED TIME
+
+Secretary can block:
+
+* Specific time
+* Full day
+* Multiple days
+
+Reasons:
+
+* Leave
+* Travel
+* Conference
+* Personal
+* Official engagement
+* Holiday
+* Other
+
+Public booking automatically respects blocked periods.
+
+---
+
+# 24. WAITING LIST
+
+If a preferred time is unavailable:
+
+Allow visitor to:
+
+"Join Waiting List"
+
+If a slot becomes available:
+
+Automatically notify people on the waiting list.
+
+---
+
+# 25. CHECK-IN
+
+Implement visitor check-in.
+
+Appointment status:
+
+CONFIRMED
+
+When visitor arrives:
+
+CHECK IN
+
+Then:
+
+CHECKED IN
+
+After meeting:
+
+COMPLETED
+
+Record:
+
+* Check-in time
+* Check-out time
+* Staff member who checked in visitor
+
+---
+
+# 26. QR CODE
+
+Generate QR codes for confirmed appointments.
+
+The visitor's confirmation should contain:
+
+* Appointment reference
+* Date
+* Time
+* QR code
+
+Secretary can scan the QR code.
+
+After scanning:
+
+Display visitor and appointment information.
+
+Provide:
+
+"Check In"
+
+button.
+
+---
+
+# 27. MEETING NOTES
+
+After an appointment:
+
+Allow authorized users to record:
+
+Meeting Outcome
+
+* Completed
+* Follow-up Required
+* Referred
+* Rescheduled
+* Matter Resolved
+* Other
+
+Meeting notes should be private and protected.
+
+---
+
+# 28. FOLLOW-UP MANAGEMENT
+
+Allow creation of follow-up tasks.
+
+Example:
+
+"Send proposal to Registrar"
+
+Fields:
+
+* Task
+* Assigned person
+* Due date
+* Priority
+* Status
+* Notes
+
+Statuses:
+
+* Pending
+* In Progress
+* Completed
+* Overdue
+
+Allow creating a follow-up appointment directly from an appointment.
+
+---
+
+# 29. EXECUTIVE BRIEFING
+
+Implement an "Executive Brief" section for upcoming appointments.
+
+Example:
+
+UPCOMING APPOINTMENT
+
+Dr. John Mensah
+
+10:00 AM – 10:30 AM
+
+XYZ University
+
+Purpose:
+Academic Collaboration
+
+Previous Meetings:
+2
+
+Last Meeting:
+12 June 2026
+
+Outstanding Follow-up:
+Partnership proposal
+
+This should help the Secretary quickly brief the Vice-Chancellor before a meeting.
+
+---
+
+# 30. NOTIFICATIONS
+
+Build a centralized notification system.
+
+Channels:
+
+* In-app
+* Email
+* SMS-ready architecture
+* WhatsApp-ready architecture
+
+Notifications for:
+
+* New request
+* Approval
+* Decline
+* Reschedule
+* Cancellation
+* Reminder
+* Check-in
+* Follow-up
+* System alerts
+
+Create notification templates in the database.
+
+---
+
+# 31. EMAIL SYSTEM
+
+Use PHPMailer/SMTP.
+
+Create professional HTML email templates.
+
+Emails should contain VVU branding.
+
+Templates:
+
+Appointment Request Received
+
+Appointment Confirmed
+
+Appointment Declined
+
+Appointment Rescheduled
+
+Appointment Cancelled
+
+Appointment Reminder
+
+Appointment Follow-up
+
+Use reusable template variables such as:
+
+{{visitor_name}}
+
+{{appointment_date}}
+
+{{appointment_time}}
+
+{{appointment_reference}}
+
+{{appointment_location}}
+
+{{appointment_purpose}}
+
+---
+
+# 32. REMINDERS
+
+Automatically send reminders.
+
+Default:
+
+24 hours before appointment
+
+1 hour before appointment
+
+Make reminder timing configurable.
+
+Do not send reminders for cancelled appointments.
+
+---
+
+# 33. SEARCH AND FILTERING
+
+Implement global search.
+
+Search:
+
+* Visitor
+* Appointment reference
+* Organization
+* Email
+* Phone
+* Purpose
+
+Filters:
+
+* Date
+* Category
+* Status
+* Meeting mode
+* Organization
+* Room
+
+Results should load quickly.
+
+---
+
+# 34. REPORTS
+
+Create a professional Reports module.
+
+Reports:
+
+### Appointment Summary
+
+* Total
+* Pending
+* Confirmed
+* Completed
+* Cancelled
+* Declined
+* No-show
+
+### Monthly Trends
+
+Display charts.
+
+### Appointment Categories
+
+Show distribution.
+
+### Visitor Statistics
+
+### Meeting Room Usage
+
+### Cancellation Statistics
+
+### No-show Statistics
+
+Allow filtering by:
+
+* Date range
+* Category
+* Status
+* Organization
+
+Export:
+
+* PDF
+* Excel
+* CSV
+
+---
+
+# 35. AUDIT LOG
+
+Create an immutable audit log.
+
+Record:
+
+* User
+* Action
+* Module
+* Record
+* IP address
+* User agent
+* Timestamp
+* Before value
+* After value
+
+Examples:
+
+"Secretary approved appointment APT-2026-00125."
+
+"Secretary changed appointment from 10:00 AM to 2:00 PM."
+
+"VC created private appointment."
+
+---
+
+# 36. SECURITY
+
+Implement serious security.
+
+Must include:
+
+* Password hashing using password_hash()
+* Prepared statements
+* PDO
+* CSRF protection
+* XSS protection
+* Input validation
+* Output escaping
+* Secure sessions
+* Session regeneration
+* Session timeout
+* Rate limiting
+* Login attempt protection
+* Secure file uploads
+* MIME validation
+* File size limits
+* Authorization checks
+* Role-based permissions
+* Audit logs
+* HTTPS-ready configuration
+* Secure cookies
+* SameSite protection
+
+Never trust client-side validation alone.
+
+Every permission must also be enforced server-side.
+
+---
+
+# 37. AUTHENTICATION
+
+Create a professional login page.
+
+Include:
+
+* Email/username
+* Password
+* Remember me
+* Forgot password
+* Password reset
+* Login activity
+
+If practical, implement optional 2FA.
+
+Do not expose whether a username/email exists during password recovery.
+
+---
+
+# 38. SETTINGS
+
+Create a comprehensive Settings module.
+
+### General
+
+* University name
+* Office name
+* Logo
+* System name
+* Timezone
+* Date format
+* Time format
+
+### Appointment
+
+* Default duration
+* Minimum notice
+* Maximum advance booking
+* Buffer time
+* Cancellation deadline
+* Reminder timing
+
+### Working Hours
+
+Monday–Sunday configuration.
+
+### Notifications
+
+Email/SMS/WhatsApp settings.
+
+### Security
+
+* Session timeout
+* Login attempts
+* 2FA
+
+---
+
+# 39. DATABASE DESIGN
+
+Create a normalized MySQL database.
+
+At minimum consider:
+
+users
+roles
+permissions
+role_permissions
+visitors
+appointments
+appointment_categories
+appointment_statuses
+appointment_notes
+appointment_followups
+availability
+blocked_times
+meeting_rooms
+notifications
+notification_templates
+email_logs
+sms_logs
+check_ins
+audit_logs
+departments
+attachments
+settings
+recurring_appointments
+waiting_list
+
+Use:
+
+* Primary keys
+* Foreign keys
+* Indexes
+* Unique constraints
+* Appropriate data types
+* created_at
+* updated_at
+
+where appropriate.
+
+Avoid unnecessary duplication.
+
+---
+
+# 40. PROJECT STRUCTURE
+
+Create a clean, maintainable architecture.
+
+Separate:
+
+* Configuration
+* Database
+* Authentication
+* Controllers
+* Services
+* Models
+* API
+* Views
+* Assets
+* Components
+* Helpers
+* Storage
+* Reports
+
+Do not put the entire application inside one PHP file.
+
+Do not create massive files containing thousands of lines of unrelated code.
+
+Use reusable components.
+
+---
+
+# 41. ERROR HANDLING
+
+Never display raw PHP/MySQL errors to users.
+
+Create:
+
+* 404 page
+* 403 page
+* 500 page
+* Database error handling
+* Validation messages
+* Network errors
+* Friendly empty states
+
+Example:
+
+"No appointments found for this date."
+
+rather than an empty screen.
+
+---
+
+# 42. LOADING STATES
+
+Every asynchronous operation should have feedback.
+
+Examples:
+
+"Approving appointment..."
+
+"Saving changes..."
+
+"Sending notification..."
+
+"Generating report..."
+
+Use skeleton loaders or elegant spinners.
+
+Never leave users wondering whether the button worked.
+
+---
+
+# 43. EMPTY STATES
+
+Design beautiful empty states.
+
+Examples:
+
+"No pending appointment requests."
+
+"No appointments scheduled for today."
+
+"No follow-ups due."
+
+Use subtle icons and helpful text.
+
+---
+
+# 44. FORMS
+
+Forms must be extremely polished.
+
+Include:
+
+* Labels
+* Helpful descriptions
+* Required indicators
+* Inline validation
+* Error messages
+* Success messages
+* Character counters where useful
+* Date/time validation
+* Accessible controls
+
+Never rely on placeholder text as the only label.
+
+---
+
+# 45. MOBILE SECRETARY EXPERIENCE
+
+The mobile interface should prioritize:
+
+1. Today's appointments
+2. Pending requests
+3. Notifications
+4. Quick approval
+5. Rescheduling
+6. Visitor check-in
+
+A Secretary should be able to approve an appointment in a few taps.
+
+---
+
+# 46. EXECUTIVE VC INTERFACE
+
+Do NOT overwhelm the VC.
+
+The VC dashboard should focus on:
+
+Today's Schedule
+
+Upcoming Meetings
+
+Appointment Details
+
+Private Events
+
+Notifications
+
+Quick Actions
+
+The interface should feel more like an executive assistant's briefing tool than an administrative control panel.
+
+---
+
+# 47. ACCESSIBILITY
+
+Follow good accessibility practices.
+
+Include:
+
+* Keyboard navigation
+* Proper labels
+* Focus states
+* Semantic HTML
+* Good contrast
+* ARIA where necessary
+* Reduced-motion support
+* Screen-reader-friendly navigation
+
+---
+
+# 48. PERFORMANCE
+
+Optimize the application.
+
+Use:
+
+* Database indexes
+* Pagination
+* Lazy loading where appropriate
+* Efficient SQL
+* Minified assets for production
+* Caching where appropriate
+* Optimized images
+* AJAX instead of unnecessary page reloads
+
+Do not load massive datasets onto one page.
+
+---
+
+# 49. DATA PRIVACY
+
+Treat appointment information as confidential.
+
+Do not expose:
+
+* Private appointment details
+* Meeting notes
+* Internal comments
+* Sensitive visitor information
+
+to unauthorized users.
+
+Public visitors should only see their own appointment information.
+
+---
+
+# 50. BACKUP SYSTEM
+
+Create a backup-ready architecture.
+
+Include:
+
+* Database backup instructions
+* File backup instructions
+* Scheduled backup recommendations
+* Backup configuration
+
+If implementing automatic backups, make the feature configurable.
+
+---
+
+# 51. DEMO DATA
+
+Create realistic seed/demo data.
+
+Include:
+
+* Demo Secretary
+* Demo Vice-Chancellor
+* Demo Administrator
+* Demo visitors
+* Demo appointments
+* Demo categories
+* Demo rooms
+
+Clearly identify demo accounts.
+
+Do not use fake statistics as if they were real.
+
+---
+
+# 52. UI COMPONENTS
+
+Create reusable components:
+
+* Sidebar
+* Header
+* Breadcrumbs
+* Buttons
+* Cards
+* Tables
+* Modals
+* Dropdowns
+* Toast notifications
+* Badges
+* Forms
+* Date picker
+* Time picker
+* Calendar
+* Timeline
+* Pagination
+* Search
+* Filters
+* Confirmation dialogs
+* Skeleton loaders
+
+Maintain visual consistency throughout the system.
+
+---
+
+# 53. ICONS
+
+Use Lucide Icons or another consistent icon library.
+
+Do not mix random icon styles.
+
+Do not use emojis as the primary UI icon system.
+
+---
+
+# 54. TYPOGRAPHY
+
+Use a clean professional font system.
+
+Possible choices:
+
+* Inter
+* Manrope
+* Plus Jakarta Sans
+
+Use typography hierarchy carefully.
+
+Do not make everything bold.
+
+---
+
+# 55. MICROINTERACTIONS
+
+Add subtle human-friendly interactions.
+
+Examples:
+
+When appointment is approved:
+
+✓ Appointment approved
+
+When saved:
+
+✓ Changes saved
+
+When copied:
+
+✓ Appointment reference copied
+
+When cancelled:
+
+Show confirmation before proceeding.
+
+These details should make the system feel polished.
+
+---
+
+# 56. PUBLIC APPOINTMENT TRACKING
+
+Allow visitors to check appointment status.
+
+They can enter:
+
+Appointment Reference
+
+and possibly:
+
+Email or phone
+
+Display:
+
+Request Received
+
+Under Review
+
+Approved
+
+Rescheduled
+
+Confirmed
+
+Completed
+
+Cancelled
+
+Do not expose private information.
+
+---
+
+# 57. NO-SHOW MANAGEMENT
+
+Allow the Secretary to mark:
+
+NO-SHOW
+
+Record:
+
+* Date
+* Appointment
+* Visitor
+* Notes
+
+Include no-show statistics in reports.
+
+---
+
+# 58. CANCELLATION
+
+Implement cancellation policies.
+
+The system should allow configuration of:
+
+Minimum cancellation notice.
+
+When cancellation occurs:
+
+* Update status
+* Free the time slot
+* Notify visitor
+* Record cancellation reason
+* Record who cancelled
+* Add audit entry
+
+---
+
+# 59. TIMEZONE
+
+The application should default to:
+
+Africa/Accra
+
+All appointment times should be handled consistently.
+
+Never use ambiguous server-local times.
+
+Store timestamps properly and display them according to configured timezone.
+
+---
+
+# 60. INSTALLATION
+
+Create an installation/setup process if practical.
+
+The developer should be able to:
+
+1. Upload project
+2. Configure database
+3. Run migrations
+4. Seed database
+5. Configure environment
+6. Create admin account
+7. Login
+
+Provide a detailed README.
+
+---
+
+# 61. ENVIRONMENT CONFIGURATION
+
+Do not hard-code secrets.
+
+Use an environment/configuration mechanism for:
+
+* Database credentials
+* SMTP
+* API keys
+* Encryption keys
+* Application URL
+
+Never commit passwords or API keys.
+
+Provide:
+
+.env.example
+
+---
+
+# 62. TESTING
+
+Before considering the project complete, test:
+
+### Authentication
+
+* Login
+* Logout
+* Password reset
+* Authorization
+
+### Appointments
+
+* Create
+* Approve
+* Decline
+* Reschedule
+* Cancel
+* Complete
+* No-show
+
+### Availability
+
+* Prevent double booking
+* Respect blocked times
+* Respect working hours
+* Respect existing appointments
+
+### Visitors
+
+* Create
+* Edit
+* Search
+* View history
+
+### Notifications
+
+* Email
+* In-app
+* Reminder logic
+
+### Security
+
+* Unauthorized access
+* CSRF
+* SQL injection
+* XSS
+* File upload
+
+### Responsive design
+
+Test:
+
+* Desktop
+* Tablet
+* Mobile
+
+---
+
+# 63. IMPORTANT: DO NOT STOP AFTER CREATING THE UI
+
+Do not give me only:
+
+* HTML mockups
+* Static pages
+* Fake buttons
+* Fake charts
+* Fake calendar
+* Dummy login
+
+The system must be connected to the backend and database.
+
+When I click:
+
+Approve
+
+the database must actually update.
+
+When I create an appointment:
+
+it must actually be saved.
+
+When I reschedule:
+
+availability must actually change.
+
+When I cancel:
+
+the slot must actually become available.
+
+When I search:
+
+real database results must appear.
+
+When I generate a report:
+
+real database data must be used.
+
+---
+
+# 64. DEVELOPMENT PROCESS
+
+Work systematically.
+
+### PHASE 1
+
+Analyze the entire requirements.
+
+Create the system architecture.
+
+### PHASE 2
+
+Create database schema and migrations.
+
+### PHASE 3
+
+Build authentication and authorization.
+
+### PHASE 4
+
+Build core backend.
+
+### PHASE 5
+
+Build Secretary dashboard.
+
+### PHASE 6
+
+Build VC dashboard.
+
+### PHASE 7
+
+Build public appointment portal.
+
+### PHASE 8
+
+Build calendar and availability engine.
+
+### PHASE 9
+
+Build notifications.
+
+### PHASE 10
+
+Build visitor management.
+
+### PHASE 11
+
+Build reports.
+
+### PHASE 12
+
+Build audit/security features.
+
+### PHASE 13
+
+Optimize responsive/mobile UI.
+
+### PHASE 14
+
+Test the complete system.
+
+### PHASE 15
+
+Fix bugs and polish the UI.
+
+---
+
+# 65. DESIGN REVIEW BEFORE CODING
+
+Before writing large amounts of code, first analyze the requirements and determine:
+
+* Application architecture
+* Database architecture
+* User flows
+* Navigation structure
+* Page structure
+* API/endpoints
+* Security architecture
+* Notification architecture
+
+Then begin implementation.
+
+Do not spend the entire project explaining what you intend to build.
+
+Build it.
+
+---
+
+# 66. NAVIGATION
+
+Secretary:
+
+Dashboard
+Calendar
+Appointments
+Requests
+Visitors
+Meeting Rooms
+Availability
+Follow-ups
+Notifications
+Reports
+Activity Log
+Settings
+
+Vice-Chancellor:
+
+Dashboard
+Today's Schedule
+Calendar
+Appointments
+Follow-ups
+Notifications
+Profile
+
+Admin:
+
+Dashboard
+Users
+Roles & Permissions
+Appointments
+Visitors
+Categories
+Rooms
+Notifications
+Reports
+Audit Logs
+Settings
+
+---
+
+# 67. QUICK ACTIONS
+
+Secretary dashboard should have:
+
+* New Appointment
+
+* Add Visitor
+
+* Block Time
+
+* Create Follow-up
+
+View Calendar
+
+View Pending Requests
+
+VC dashboard:
+
+View Today's Schedule
+
+View Upcoming
+
+Add Private Event
+
+---
+
+# 68. VISUAL QUALITY REQUIREMENT
+
+The final result must look like a professionally commissioned university enterprise application.
+
+It should NOT look like:
+
+* a school project
+* a PHP template
+* a Bootstrap demo
+* an AI-generated dashboard
+* an outdated admin panel
+
+The design should have:
+
+* excellent spacing
+* strong typography
+* carefully designed cards
+* sophisticated tables
+* elegant modals
+* polished forms
+* professional calendar
+* subtle animations
+* meaningful empty states
+* beautiful notifications
+* consistent icons
+* responsive layouts
+
+Humanize every workflow.
+
+---
+
+# 69. FINAL QUALITY CHECK
+
+Before declaring the project finished, inspect every page.
+
+Check:
+
+* Is the layout consistent?
+* Are buttons meaningful?
+* Are error messages useful?
+* Are forms intuitive?
+* Does mobile work?
+* Does the calendar work?
+* Does approval work?
+* Does rescheduling work?
+* Does cancellation work?
+* Are private appointments protected?
+* Are permissions enforced?
+* Are notifications triggered?
+* Are reports using real data?
+* Are audit logs recorded?
+* Are database relationships correct?
+* Are there console errors?
+* Are there PHP errors?
+* Are there broken links?
+* Are there dead buttons?
+* Are there placeholder texts?
+* Are there fake statistics?
+* Are there unfinished sections?
+
+Fix all issues you discover.
+
+---
+
+# 70. FINAL DELIVERABLE
+
+The final project should contain:
+
+1. Complete source code
+2. Database schema/migrations
+3. Seed/demo data
+4. Authentication
+5. Role-based authorization
+6. Public appointment portal
+7. Secretary dashboard
+8. Vice-Chancellor dashboard
+9. Calendar
+10. Availability management
+11. Appointment management
+12. Visitor management
+13. Meeting rooms
+14. Recurring appointments
+15. Private appointments
+16. Check-in
+17. QR codes
+18. Notifications
+19. Email system
+20. Reminder system
+21. Follow-up management
+22. Reports
+23. PDF export
+24. Excel export
+25. Audit logs
+26. Security protections
+27. Responsive mobile interface
+28. Settings
+29. Error pages
+30. README/documentation
+31. Installation instructions
+32. Deployment instructions
+
+---
+
+# 71. MOST IMPORTANT DESIGN PRINCIPLE
+
+Remember this throughout development:
+
+**This is a real executive office system, not a generic booking application.**
+
+Every design decision should answer:
+
+> "Would a busy Secretary to a University Vice-Chancellor genuinely enjoy using this every day?"
+
+If the answer is no, redesign it.
+
+Make the application:
+
+**Elegant.**
+**Human.**
+**Fast.**
+**Professional.**
+**Calm.**
+**Intuitive.**
+**Secure.**
+**Modern.**
+**Responsive.**
+**Practical.**
+
+Do not sacrifice usability for visual effects.
+
+Do not sacrifice security for convenience.
+
+Do not sacrifice performance for animations.
+
+Build something that the Office of the Vice-Chancellor could realistically use in production.
+
+## START NOW
+
+First inspect the existing project directory and determine whether you are starting from an empty project or modifying an existing one.
+
+If the project is empty, initialize the complete application architecture.
+
+Then proceed systematically through the development phases above.
+
+Do not stop at planning.
+
+Build the actual working system from scratch.

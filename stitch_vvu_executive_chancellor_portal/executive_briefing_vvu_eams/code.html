@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Briefing Panel - EAMS</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#071c36",
+                    "on-surface-variant": "#44474d",
+                    "surface-variant": "#e0e3e6",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f7f9fc",
+                    "surface": "#f7f9fc",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#70a2ff",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#ffe08e",
+                    "on-secondary-fixed": "#001a41",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed-variant": "#584400",
+                    "on-surface": "#191c1e",
+                    "surface-container-low": "#f2f4f7",
+                    "outline": "#75777e",
+                    "surface-dim": "#d8dadd",
+                    "secondary": "#1e5cb5",
+                    "inverse-primary": "#b5c7ea",
+                    "secondary-fixed-dim": "#adc7ff",
+                    "primary-fixed": "#d6e3ff",
+                    "tertiary-container": "#cea72c",
+                    "background": "#f7f9fc",
+                    "surface-container-highest": "#e0e3e6",
+                    "primary": "#000615",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eff1f4",
+                    "surface-container-high": "#e6e8eb",
+                    "primary-fixed-dim": "#b5c7ea",
+                    "surface-container": "#eceef1",
+                    "on-secondary-container": "#003779",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "surface-tint": "#4d5f7d",
+                    "primary-container": "#0b1f3a",
+                    "on-primary-fixed-variant": "#364764",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary-fixed": "#241a00",
+                    "on-tertiary-container": "#503d00",
+                    "on-primary-container": "#7587a7",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#004493",
+                    "tertiary-fixed-dim": "#ecc246",
+                    "tertiary": "#755b00",
+                    "outline-variant": "#c4c6ce",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#191c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "24px",
+                    "stack-sm": "12px",
+                    "gutter": "24px",
+                    "stack-lg": "48px",
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "title-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen text-on-surface flex flex-col font-body-md antialiased">
+<!-- 
+      Note: Global navigation shell (SideNav/TopNav) is suppressed here. 
+      This is a task-focused, detailed "Briefing Panel" view accessed prior to a meeting, 
+      prioritizing the content canvas and featuring a "Back" action. 
+    -->
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-container-padding-mobile md:px-container-padding-desktop py-stack-lg flex flex-col gap-stack-lg">
+<!-- Task Header & Navigation -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-stack-md border-b border-outline-variant pb-stack-md">
+<div class="flex flex-col gap-stack-sm">
+<button class="flex items-center gap-base text-on-surface-variant hover:text-secondary transition-colors font-label-md w-fit group">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-1 transition-transform">arrow_back</span>
+                    Back to Schedule
+                </button>
+<div>
+<h1 class="font-display-lg text-on-surface mb-1">Executive Briefing</h1>
+<p class="font-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                        Confidential Briefing prepared for the Vice-Chancellor
+                    </p>
+</div>
+</div>
+<div class="flex items-center gap-stack-sm">
+<div class="px-4 py-1.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm uppercase tracking-widest flex items-center gap-2 border border-primary-fixed-dim">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    Confirmed Appointment
+                </div>
+<button class="flex items-center gap-base text-secondary border border-secondary rounded-lg px-4 py-2 font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                    Print
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Card 1: Principal Visitor (Spans 8 cols) -->
+<article class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col hover:shadow-[0px_4px_12px_rgba(11,31,58,0.05)] transition-shadow">
+<div class="flex justify-between items-center mb-stack-md border-b border-outline-variant pb-stack-sm">
+<h2 class="font-label-sm text-on-surface-variant uppercase tracking-widest">Principal Visitor</h2>
+<span class="material-symbols-outlined text-outline">badge</span>
+</div>
+<div class="flex flex-col sm:flex-row gap-stack-md items-start sm:items-center">
+<img class="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover border border-outline-variant shadow-sm shrink-0" data-alt="A professional headshot of an African male academic in his late 50s. He is wearing a sharp, well-tailored navy blue suit with a subtle light blue tie. He has a warm, confident expression and a neat appearance. The lighting is bright and corporate, reminiscent of a high-end university studio portrait. The background is a soft, out-of-focus light grey, fitting perfectly into a clean, modern digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqG-ozCVH9N4V4VfsL8bSiPuXBURiuogiZjxWZoXjXdlcpVZbHroJZMr9mYzX2jDkNUa_SBn7XJO9RqThFDz1WJD2J1Sxx_i5Mb786Ho89-aYUOoqzTA38Kq7HX0gvCrf7-0iDZUz8ifiFaBcyf1AhjrPGHyzDBROLM6H3Qj28ax9i8C9G73GttWsFhWwbRRW_7fRIky1MEB5AyMd1eTteNs-JWlCR0cfe6hBCVaUQHVYrVcr7KRP6"/>
+<div class="flex-1 space-y-1">
+<h3 class="font-headline-lg text-on-surface">Dr. John Mensah</h3>
+<p class="font-title-lg text-secondary">Dean of Business</p>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-lg mt-2">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+                            XYZ University
+                        </div>
+</div>
+</div>
+</article>
+<!-- Card 2: Logistics (Spans 4 cols) -->
+<article class="lg:col-span-4 bg-primary-container text-on-primary-container rounded-xl p-stack-md flex flex-col relative overflow-hidden">
+<!-- Decorative element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary opacity-20 rounded-bl-[100px] pointer-events-none"></div>
+<div class="flex justify-between items-center mb-stack-md border-b border-on-primary-container/20 pb-stack-sm relative z-10">
+<h2 class="font-label-sm text-primary-fixed uppercase tracking-widest">Logistics</h2>
+<span class="material-symbols-outlined text-primary-fixed">schedule</span>
+</div>
+<div class="space-y-stack-md relative z-10">
+<div>
+<span class="block font-label-sm text-on-primary-container opacity-80 mb-1">Date &amp; Time</span>
+<span class="block font-headline-md text-on-primary">Tomorrow, 14:00</span>
+<span class="block font-body-md text-primary-fixed-dim mt-1">Duration: 45 Minutes</span>
+</div>
+<div>
+<span class="block font-label-sm text-on-primary-container opacity-80 mb-1">Location</span>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[20px] text-secondary-container mt-0.5">location_on</span>
+<span class="block font-title-lg text-on-primary">Vice-Chancellor's Boardroom, Main Administration Block</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Card 3: Strategic Context (Spans 8 cols) -->
+<article class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col hover:shadow-[0px_4px_12px_rgba(11,31,58,0.05)] transition-shadow">
+<div class="flex items-center gap-3 mb-stack-md border-b border-outline-variant pb-stack-sm">
+<span class="material-symbols-outlined text-secondary text-[24px]">strategy</span>
+<h2 class="font-headline-md text-on-surface">Strategic Context</h2>
+</div>
+<div class="space-y-stack-md flex-1">
+<!-- Purpose -->
+<div>
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Meeting Purpose</h3>
+<p class="font-title-lg text-on-surface leading-relaxed">Collaboration Discussion regarding the new university innovation campus.</p>
+</div>
+<!-- Metrics Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-outline-variant border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-bright p-stack-sm">
+<span class="block font-label-sm text-on-surface-variant uppercase tracking-widest mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">handshake</span> Previous Meetings
+                            </span>
+<span class="block font-headline-md text-on-surface">2</span>
+</div>
+<div class="bg-surface-bright p-stack-sm">
+<span class="block font-label-sm text-on-surface-variant uppercase tracking-widest mb-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">history</span> Last Meeting
+                            </span>
+<span class="block font-headline-md text-on-surface">Oct 12, 2023</span>
+</div>
+</div>
+<!-- Follow up alert -->
+<div class="flex items-start gap-3 p-4 bg-tertiary-fixed/20 border-l-4 border-tertiary rounded-r-lg">
+<span class="material-symbols-outlined text-tertiary mt-0.5">warning</span>
+<div>
+<h4 class="font-label-md text-tertiary font-bold mb-1">Outstanding Follow-up</h4>
+<p class="font-body-md text-on-surface">Review MOU Draft from the October session before committing to structural timelines.</p>
+</div>
+</div>
+<!-- Notes -->
+<div>
+<h3 class="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Executive Notes</h3>
+<blockquote class="pl-4 border-l-2 border-secondary font-body-lg text-on-surface-variant italic">
+                            "Key interest in joint research ventures and faculty exchange programs. Dr. Mensah will likely seek definitive commitments on the joint funding structure for the engineering faculty exchange."
+                        </blockquote>
+</div>
+</div>
+</article>
+<!-- Card 4: Quick Actions & Meta (Spans 4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Actions -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex flex-col">
+<div class="flex items-center gap-2 mb-stack-md border-b border-outline-variant pb-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">bolt</span>
+<h2 class="font-label-sm text-on-surface-variant uppercase tracking-widest">Quick Actions</h2>
+</div>
+<div class="flex flex-col gap-stack-sm">
+<button class="w-full flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-lg font-label-md hover:bg-secondary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">manage_search</span>
+                            View Full History
+                        </button>
+<button class="w-full flex items-center justify-center gap-2 border border-outline-variant text-on-surface py-3 rounded-lg font-label-md hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">mail</span>
+                            Message Secretary
+                        </button>
+</div>
+</article>
+<!-- Briefing Meta -->
+<article class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md flex-1">
+<div class="flex items-center gap-2 mb-stack-md border-b border-outline-variant pb-stack-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">info</span>
+<h2 class="font-label-sm text-on-surface-variant uppercase tracking-widest">Briefing Metadata</h2>
+</div>
+<ul class="space-y-stack-sm">
+<li>
+<span class="block font-label-sm text-on-surface-variant mb-2">Prepared By</span>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center text-on-surface font-label-md font-bold">SA</div>
+<div>
+<span class="block font-body-md text-on-surface">Sarah Adams</span>
+<span class="block font-label-sm text-on-surface-variant">Chief of Staff</span>
+</div>
+</div>
+</li>
+<li class="pt-2 border-t border-outline-variant/50">
+<span class="block font-label-sm text-on-surface-variant mb-1">Last Updated</span>
+<span class="block font-body-md text-on-surface">Today, 08:45 AM</span>
+</li>
+</ul>
+</article>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Appointment Request - Step 2 - VVU EAMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1e",
+                        "outline-variant": "#c4c6ce",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#0b1f3a",
+                        "on-primary-fixed-variant": "#364764",
+                        "tertiary-fixed-dim": "#ecc246",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "secondary-container": "#70a2ff",
+                        "on-primary-container": "#7587a7",
+                        "surface-variant": "#e0e3e6",
+                        "surface": "#f7f9fc",
+                        "secondary": "#1e5cb5",
+                        "on-background": "#191c1e",
+                        "surface-container-low": "#f2f4f7",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f7f9fc",
+                        "outline": "#75777e",
+                        "surface-tint": "#4d5f7d",
+                        "primary-fixed": "#d6e3ff",
+                        "on-secondary-container": "#003779",
+                        "background": "#f7f9fc",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface-dim": "#d8dadd",
+                        "surface-container-highest": "#e0e3e6",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#004493",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-tertiary-container": "#503d00",
+                        "tertiary": "#755b00",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#44474d",
+                        "surface-container": "#eceef1",
+                        "primary": "#000615",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#cea72c",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "tertiary-fixed": "#ffe08e",
+                        "on-primary-fixed": "#071c36",
+                        "surface-container-high": "#e6e8eb",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary-fixed": "#001a41",
+                        "inverse-primary": "#b5c7ea",
+                        "inverse-surface": "#2d3133"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "container-padding-mobile": "16px",
+                        "stack-md": "24px",
+                        "base": "8px",
+                        "stack-lg": "48px",
+                        "container-padding-desktop": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "title-lg": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #F7F9FC; }
+        .stepper-line { flex: 1; height: 1px; background-color: #E4E7EC; }
+        .stepper-line.active { background-color: #1e5cb5; }
+        .step-circle { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; }
+        .step-completed { background-color: #1e5cb5; color: white; }
+        .step-active { background-color: #0b1f3a; color: white; }
+        .step-upcoming { background-color: white; border: 1px solid #c4c6ce; color: #75777e; }
+        
+        /* Custom Input Styles */
+        .form-input { 
+            width: 100%; border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px 16px; 
+            font-size: 16px; transition: border-color 0.2s; background: white;
+        }
+        .form-input:focus { outline: none; border-color: #1e5cb5; box-shadow: 0 0 0 1px #1e5cb5; }
+        
+        .time-slot { border: 1px solid #E4E7EC; border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .time-slot.available:hover { border-color: #1e5cb5; background-color: #f0f5ff; }
+        .time-slot.selected { background-color: #1e5cb5; color: white; border-color: #1e5cb5; }
+        .time-slot.unavailable { background-color: #f2f4f7; color: #a1a3a8; cursor: not-allowed; text-decoration: line-through; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- Top App Bar (Public Portal Style) -->
+<header class="bg-surface-container-lowest h-16 w-full sticky top-0 z-40 border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding-mobile md:px-container-padding-desktop">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-primary">VVU EAMS</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="bg-secondary text-on-secondary px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-on-secondary-fixed-variant transition-colors">
+                Portal Login
+            </button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-4xl mx-auto pt-10 pb-20 px-4 md:px-0">
+<!-- Header -->
+<div class="mb-10 text-center">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Request an Appointment</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Please provide the details of your request.</p>
+</div>
+<!-- Stepper -->
+<div class="flex items-center justify-between mb-12 px-4">
+<div class="flex flex-col items-center">
+<div class="step-circle step-completed mb-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">Information</span>
+</div>
+<div class="stepper-line active mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="step-circle step-active mb-2">2</div>
+<span class="font-label-sm text-label-sm text-primary">Appointment</span>
+</div>
+<div class="stepper-line mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="step-circle step-upcoming mb-2">3</div>
+<span class="font-label-sm text-label-sm text-outline">Details</span>
+</div>
+<div class="stepper-line mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="step-circle step-upcoming mb-2">4</div>
+<span class="font-label-sm text-label-sm text-outline">Review</span>
+</div>
+<div class="stepper-line mx-2"></div>
+<div class="flex flex-col items-center">
+<div class="step-circle step-upcoming mb-2">5</div>
+<span class="font-label-sm text-label-sm text-outline">Confirm</span>
+</div>
+</div>
+<!-- Form Container -->
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl shadow-sm p-6 md:p-10">
+<h2 class="font-title-lg text-title-lg text-primary mb-8 border-b border-surface-variant pb-4">Appointment Details</h2>
+<form>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+<!-- Category -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Appointment Category</label>
+<select class="form-input appearance-none bg-white">
+<option>Select a category</option>
+<option>Academic Consultation</option>
+<option>Administrative Meeting</option>
+<option>Partnership/Collaboration</option>
+<option>Other</option>
+</select>
+</div>
+<!-- Meeting Mode -->
+<div>
+<label class="block font-label-md text-label-md text-primary mb-2">Meeting Mode</label>
+<div class="flex gap-4">
+<label class="flex-1 flex items-center justify-center p-3 border border-outline-variant rounded-lg cursor-pointer hover:border-secondary transition-colors has-[:checked]:border-secondary has-[:checked]:bg-secondary-fixed/20 has-[:checked]:text-secondary">
+<input checked="" class="sr-only" name="mode" type="radio"/>
+<span class="material-symbols-outlined mr-2" style="font-size: 20px;">meeting_room</span>
+<span class="font-label-md text-label-md">Physical</span>
+</label>
+<label class="flex-1 flex items-center justify-center p-3 border border-outline-variant rounded-lg cursor-pointer hover:border-secondary transition-colors has-[:checked]:border-secondary has-[:checked]:bg-secondary-fixed/20 has-[:checked]:text-secondary">
+<input class="sr-only" name="mode" type="radio"/>
+<span class="material-symbols-outlined mr-2" style="font-size: 20px;">video_camera_front</span>
+<span class="font-label-md text-label-md">Virtual</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Purpose -->
+<div class="mb-8">
+<label class="block font-label-md text-label-md text-primary mb-2">Purpose of Appointment</label>
+<input class="form-input" placeholder="Brief subject line" type="text"/>
+</div>
+<!-- Description -->
+<div class="mb-10">
+<label class="block font-label-md text-label-md text-primary mb-2">Detailed Description</label>
+<textarea class="form-input min-h-[120px] resize-y" placeholder="Please provide additional context for your request..."></textarea>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-6 pt-4 border-t border-surface-variant">Preferred Schedule</h3>
+<!-- Date & Time Selector -->
+<div class="bg-surface border border-outline-variant rounded-lg p-6 mb-10">
+<div class="flex items-center justify-between mb-6">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant" type="button">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<h4 class="font-label-md text-label-md font-bold text-primary">Monday, 24 August 2024</h4>
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors text-on-surface-variant" type="button">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+<div class="time-slot available">
+<span class="block font-label-md text-label-md">08:00 AM</span>
+</div>
+<div class="time-slot available selected">
+<span class="block font-label-md text-label-md">09:00 AM</span>
+</div>
+<div class="time-slot unavailable">
+<span class="block font-label-md text-label-md">09:30 AM</span>
+</div>
+<div class="time-slot available">
+<span class="block font-label-md text-label-md">11:00 AM</span>
+</div>
+<div class="time-slot unavailable">
+<span class="block font-label-md text-label-md">12:00 PM</span>
+</div>
+<div class="time-slot available">
+<span class="block font-label-md text-label-md">02:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex justify-between items-center pt-6 border-t border-surface-variant">
+<button class="text-on-surface-variant font-label-md text-label-md hover:text-primary transition-colors flex items-center" type="button">
+<span class="material-symbols-outlined mr-1" style="font-size: 18px;">arrow_back</span>
+                        Back
+                    </button>
+<button class="bg-primary-container text-on-secondary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-on-primary-fixed-variant transition-colors flex items-center" type="button">
+                        Continue
+                        <span class="material-symbols-outlined ml-2" style="font-size: 18px;">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<script>
+        // Simple script to handle time slot selection
+        document.querySelectorAll('.time-slot.available').forEach(slot => {
+            slot.addEventListener('click', function() {
+                document.querySelectorAll('.time-slot.selected').forEach(s => s.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+    </script>
+</body></html>

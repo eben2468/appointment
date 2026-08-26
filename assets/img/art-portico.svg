@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" fill="none" role="presentation" aria-hidden="true">
+  <!-- The University portico, drawn as line work. Used as the standing
+       graphic on dark institutional panels: the portal hero and the
+       sign-in aside. Strokes are light, so it sits on navy. -->
+  <defs>
+    <linearGradient id="pt-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6CE7C" stop-opacity=".38"/>
+      <stop offset=".72" stop-color="#E6CE7C" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#E6CE7C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pt-col" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity=".03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Seal rings behind the building -->
+  <circle cx="240" cy="176" r="146" stroke="#FFFFFF" stroke-opacity=".07"/>
+  <circle cx="240" cy="176" r="118" stroke="#E6CE7C" stroke-opacity=".16"/>
+  <circle cx="240" cy="176" r="118" stroke="#E6CE7C" stroke-opacity=".28"
+          stroke-dasharray="2 9" stroke-linecap="round"/>
+
+  <!-- Pediment -->
+  <path d="M84 152 240 84l156 68z" fill="url(#pt-fade)"/>
+  <path d="M84 152 240 84l156 68" stroke="#E6CE7C" stroke-opacity=".55" stroke-width="1.5"
+        stroke-linejoin="round"/>
+  <path d="M120 152 240 100l120 52" stroke="#FFFFFF" stroke-opacity=".16"/>
+
+  <!-- Entablature -->
+  <rect x="92" y="152" width="296" height="9" fill="#E6CE7C" fill-opacity=".26"/>
+  <rect x="100" y="161" width="280" height="15" fill="#FFFFFF" fill-opacity=".07"/>
+  <path d="M92 152h296M100 176h280" stroke="#FFFFFF" stroke-opacity=".22"/>
+
+  <!-- Columns, with flutes -->
+  <g>
+    <rect x="117" y="176" width="26" height="106" fill="url(#pt-col)"/>
+    <rect x="172" y="176" width="26" height="106" fill="url(#pt-col)"/>
+    <rect x="227" y="176" width="26" height="106" fill="url(#pt-col)"/>
+    <rect x="282" y="176" width="26" height="106" fill="url(#pt-col)"/>
+    <rect x="337" y="176" width="26" height="106" fill="url(#pt-col)"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity=".20">
+    <path d="M117 176v106M143 176v106M172 176v106M198 176v106M227 176v106M253 176v106M282 176v106M308 176v106M337 176v106M363 176v106"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-opacity=".10">
+    <path d="M126 182v94M134 182v94M181 182v94M189 182v94M236 182v94M244 182v94M291 182v94M299 182v94M346 182v94M354 182v94"/>
+  </g>
+  <!-- Capitals and bases -->
+  <g fill="#E6CE7C" fill-opacity=".30">
+    <rect x="113" y="172" width="34" height="6"/><rect x="168" y="172" width="34" height="6"/>
+    <rect x="223" y="172" width="34" height="6"/><rect x="278" y="172" width="34" height="6"/>
+    <rect x="333" y="172" width="34" height="6"/>
+    <rect x="113" y="280" width="34" height="6"/><rect x="168" y="280" width="34" height="6"/>
+    <rect x="223" y="280" width="34" height="6"/><rect x="278" y="280" width="34" height="6"/>
+    <rect x="333" y="280" width="34" height="6"/>
+  </g>
+
+  <!-- Steps -->
+  <g fill="#FFFFFF">
+    <rect x="96" y="286" width="288" height="9" fill-opacity=".10"/>
+    <rect x="80" y="295" width="320" height="9" fill-opacity=".075"/>
+    <rect x="64" y="304" width="352" height="9" fill-opacity=".05"/>
+  </g>
+  <path d="M96 286h288M80 295h320M64 304h352" stroke="#FFFFFF" stroke-opacity=".13"/>
+
+  <!-- Ground line -->
+  <path d="M24 313h432" stroke="#E6CE7C" stroke-opacity=".22"/>
+</svg>

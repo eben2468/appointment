@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Settings - VVU EAMS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#4d5f7d",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffe08e",
+                        "surface-container-low": "#f2f4f7",
+                        "surface-container": "#eceef1",
+                        "primary-fixed": "#d6e3ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-container-highest": "#e0e3e6",
+                        "outline-variant": "#c4c6ce",
+                        "on-surface": "#191c1e",
+                        "surface-dim": "#d8dadd",
+                        "on-error-container": "#93000a",
+                        "background": "#f7f9fc",
+                        "inverse-primary": "#b5c7ea",
+                        "on-secondary-fixed-variant": "#004493",
+                        "secondary-fixed-dim": "#adc7ff",
+                        "primary-container": "#0b1f3a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed-dim": "#b5c7ea",
+                        "on-primary-fixed-variant": "#364764",
+                        "tertiary": "#755b00",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#1e5cb5",
+                        "tertiary-fixed-dim": "#ecc246",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed": "#001a41",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f7f9fc",
+                        "tertiary-container": "#cea72c",
+                        "on-primary-container": "#7587a7",
+                        "inverse-on-surface": "#eff1f4",
+                        "surface": "#f7f9fc",
+                        "primary": "#000615",
+                        "secondary-container": "#70a2ff",
+                        "outline": "#75777e",
+                        "on-tertiary-container": "#503d00",
+                        "on-primary-fixed": "#071c36",
+                        "on-secondary-container": "#003779",
+                        "on-surface-variant": "#44474d",
+                        "on-background": "#191c1e",
+                        "surface-container-high": "#e6e8eb",
+                        "surface-variant": "#e0e3e6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding-desktop": "32px",
+                        "stack-lg": "48px",
+                        "container-padding-mobile": "16px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "stack-sm": "12px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom Toggle Switch Styles */
+        .toggle-checkbox:checked { right: 0; border-color: #0b1f3a; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #0b1f3a; }
+        .toggle-checkbox:checked + .toggle-label::before { transform: translateX(100%); background-color: white; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<nav class="hidden md:flex w-[280px] h-full fixed left-0 top-0 bg-primary-container border-r border-outline-variant flex-col p-gutter gap-stack-md z-50">
+<!-- Brand/Header -->
+<div class="flex items-center gap-3 mb-4">
+<img alt="VVU Crest" class="w-10 h-10 object-contain rounded" data-alt="A highly detailed, professional vector logo for a prestigious university executive appointment system. The logo features a crest or shield motif, rendered in clean, modern lines with a primary color of deep navy blue (#0b1f3a) and subtle gold accents. The design conveys authority, organization, and academic excellence, suitable for a light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz-YUiKXG872yqNutmizL5-M-KDIb4bddtBiLxQo-fJM_3tDMQD0HLD-sYY4ocJIVYzlkR87JM55nUvnwF2wSkNG9HwTejn2V3dIOxngeXuJ-KwymsTAQno4SMakTgmYEAVSoaROlhpTiL8KnPHNnHEuMyIFfmTm3-Hr-zb_LOqCAX9rdWBU2cektNrboc1CwzN6iZwcv5xEUbtq1pEGKEIvd7bqtwW0mEi4Vl2_dwsQ1oPWBwB36k"/>
+<div>
+<h1 class="font-title-lg text-title-lg font-bold text-on-secondary">VVU EAMS</h1>
+<p class="font-label-sm text-label-sm text-on-primary-container">Vice-Chancellor's Office</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-secondary hover:bg-secondary/90 text-on-secondary font-label-md text-label-md py-3 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors duration-200 ease-in-out shadow-sm mb-4">
+<span class="material-symbols-outlined">add</span>
+            New Appointment
+        </button>
+<!-- Navigation Tabs -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+                Appointments
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">event_available</span>
+                Calendar
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">person_search</span>
+                Visitor Profiles
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Analytics
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary rounded-lg font-semibold transition-colors duration-200 ease-in-out font-body-md text-body-md shadow-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto flex flex-col gap-2 pt-4 border-t border-on-primary-fixed-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-primary-container hover:text-on-secondary hover:bg-on-primary-fixed-variant/50 transition-colors duration-200 ease-in-out font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Sign Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-w-0 md:ml-[280px]">
+<!-- TopNavBar -->
+<header class="h-16 w-full sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding-desktop">
+<div class="flex items-center gap-6">
+<!-- Mobile Menu Button (hidden on desktop) -->
+<button class="md:hidden text-on-surface-variant p-2 -ml-2 rounded-lg hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="font-headline-md text-headline-md font-bold text-primary hidden md:block">Executive Appointment Management System</h2>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant hover:text-secondary transition-colors duration-200 hidden sm:block">
+<span class="material-symbols-outlined">history</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-variant hover:text-secondary transition-colors duration-200">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<button class="hidden sm:flex bg-primary-container hover:bg-primary-container/90 text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg items-center justify-center transition-colors shadow-sm">
+                    Check In Visitor
+                </button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-container-padding-mobile md:p-container-padding-desktop max-w-[1440px] mx-auto w-full">
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">System Settings</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage global preferences, scheduling rules, and executive availability.</p>
+</div>
+<div class="flex flex-col lg:flex-row gap-8 items-start">
+<!-- Settings Vertical Nav (Bento Card 1) -->
+<div class="w-full lg:w-64 bg-surface-container-lowest rounded-xl border border-surface-container-high p-4 shrink-0 shadow-sm sticky top-[88px]">
+<nav class="flex flex-col gap-1">
+<a class="px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+                            General
+                        </a>
+<a class="px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+                            Branding
+                        </a>
+<a class="px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">rule</span>
+                            Appointment Rules
+                        </a>
+<!-- Active State -->
+<a class="px-4 py-3 rounded-lg bg-primary-container/5 text-primary font-label-md text-label-md flex items-center gap-3 relative before:content-[''] before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:bg-primary-container before:rounded-r-full font-bold" href="#">
+<span class="material-symbols-outlined text-[20px] fill">schedule</span>
+                            Working Hours
+                        </a>
+<a class="px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors font-label-md text-label-md flex items-center gap-3" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                            Notifications
+                        </a>
+</nav>
+</div>
+<!-- Settings Content Area -->
+<div class="flex-1 w-full flex flex-col gap-6">
+<!-- Main Card: Working Hours -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-high p-6 md:p-8 shadow-sm">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 pb-6 border-b border-surface-container-high">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface mb-1">Standard Operating Hours</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Define the default availability window for executive appointments.</p>
+</div>
+<div class="flex gap-3 w-full md:w-auto">
+<button class="flex-1 md:flex-none px-4 py-2 border border-outline-variant rounded-lg text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low transition-colors">Discard</button>
+<button class="flex-1 md:flex-none px-4 py-2 bg-primary-container text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container/90 transition-colors shadow-sm">Save Changes</button>
+</div>
+</div>
+<!-- Schedule List -->
+<div class="flex flex-col gap-4">
+<!-- Monday -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-high bg-surface-bright gap-4 group hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-4 min-w-[140px]">
+<!-- Toggle -->
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_mon" name="toggle_mon" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_mon"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold w-16">Mon</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option selected="">08:00 AM</option>
+<option>08:30 AM</option>
+<option>09:00 AM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">-</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option>04:00 PM</option>
+<option>04:30 PM</option>
+<option selected="">05:00 PM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block p-2 rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Tuesday -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-high bg-surface-bright gap-4 group hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_tue" name="toggle_tue" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_tue"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold w-16">Tue</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option selected="">08:00 AM</option>
+<option>08:30 AM</option>
+<option>09:00 AM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">-</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option>04:00 PM</option>
+<option>04:30 PM</option>
+<option selected="">05:00 PM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block p-2 rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Wednesday -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-high bg-surface-bright gap-4 group hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_wed" name="toggle_wed" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_wed"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold w-16">Wed</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option selected="">08:00 AM</option>
+<option>08:30 AM</option>
+<option>09:00 AM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">-</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option>04:00 PM</option>
+<option>04:30 PM</option>
+<option selected="">05:00 PM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block p-2 rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Thursday -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-high bg-surface-bright gap-4 group hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_thu" name="toggle_thu" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_thu"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold w-16">Thu</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option selected="">08:00 AM</option>
+<option>08:30 AM</option>
+<option>09:00 AM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">-</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option>04:00 PM</option>
+<option>04:30 PM</option>
+<option selected="">05:00 PM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block p-2 rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Friday -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-high bg-surface-bright gap-4 group hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_fri" name="toggle_fri" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_fri"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold w-16">Fri</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option selected="">08:00 AM</option>
+<option>08:30 AM</option>
+<option>09:00 AM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-body-md text-body-md">-</span>
+<div class="relative">
+<select class="appearance-none bg-surface-container-lowest border border-outline-variant text-on-surface text-sm rounded-md focus:ring-secondary focus:border-secondary block w-[110px] p-2 pr-8 font-body-md text-body-md">
+<option>04:00 PM</option>
+<option>04:30 PM</option>
+<option selected="">05:00 PM</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error opacity-0 group-hover:opacity-100 transition-opacity hidden sm:block p-2 rounded-full hover:bg-error-container/20">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+</button>
+</div>
+<!-- Saturday (Inactive) -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-highest bg-surface/50 gap-4 opacity-60">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_sat" name="toggle_sat" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_sat"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium w-16">Sat</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<span class="font-body-md text-body-md text-on-surface-variant italic">Unavailable</span>
+</div>
+</div>
+<!-- Sunday (Inactive) -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-lg border border-surface-container-highest bg-surface/50 gap-4 opacity-60">
+<div class="flex items-center gap-4 min-w-[140px]">
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-2 border-surface-container-highest appearance-none cursor-pointer z-10 top-0 left-0 transition-transform duration-200" id="toggle_sun" name="toggle_sun" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-surface-container-highest cursor-pointer before:content-[''] before:block before:w-5 before:h-5 before:rounded-full before:bg-white before:shadow-sm before:transition-transform before:duration-200" for="toggle_sun"></label>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium w-16">Sun</span>
+</div>
+<div class="flex items-center gap-3 flex-1 justify-end sm:justify-start">
+<span class="font-body-md text-body-md text-on-surface-variant italic">Unavailable</span>
+</div>
+</div>
+</div>
+<!-- Blockout Dates Section (Additional Value) -->
+<div class="mt-8 pt-8 border-t border-surface-container-high">
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-title-lg text-title-lg text-on-surface">Exceptions &amp; Blockouts</h4>
+<button class="text-secondary font-label-md text-label-md hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Add Date
+                                </button>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Specific dates where standard working hours do not apply.</p>
+<div class="bg-surface-bright border border-surface-container-high rounded-lg p-6 text-center">
+<span class="material-symbols-outlined text-outline-variant text-[32px] mb-2">calendar_month</span>
+<p class="font-body-md text-body-md text-on-surface-variant">No exceptions configured. Standard hours apply to all future dates.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 w-full z-50 md:hidden bg-surface-container-lowest border-t border-outline-variant shadow-lg flex justify-around items-center h-16 px-4">
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-colors rounded-lg px-2 py-1" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm-mobile mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-colors rounded-lg px-2 py-1" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="font-label-sm text-label-sm-mobile mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:bg-surface-variant transition-colors rounded-lg px-2 py-1" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-sm text-label-sm-mobile mt-1">Visitors</span>
+</a>
+<!-- Active Tab indicated for bottom nav (More/Settings context) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined fill">menu</span>
+<span class="font-label-sm text-label-sm-mobile mt-1">More</span>
+</a>
+</nav>
+<script>
+        // Simple script to handle custom toggle visual state since standard checkboxes can be tricky
+        document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const parentDiv = this.closest('.flex.flex-col');
+                const timeSelectors = parentDiv.querySelectorAll('select');
+                const timeText = parentDiv.querySelector('.italic');
+                
+                if(this.checked) {
+                    parentDiv.classList.remove('bg-surface/50', 'opacity-60', 'border-surface-container-highest');
+                    parentDiv.classList.add('bg-surface-bright', 'border-surface-container-high', 'hover:border-outline-variant');
+                    // Logic to show selectors could go here if DOM was dynamic
+                } else {
+                    parentDiv.classList.add('bg-surface/50', 'opacity-60', 'border-surface-container-highest');
+                    parentDiv.classList.remove('bg-surface-bright', 'border-surface-container-high', 'hover:border-outline-variant');
+                    // Logic to hide selectors could go here
+                }
+            });
+        });
+    </script>
+</body></html>
