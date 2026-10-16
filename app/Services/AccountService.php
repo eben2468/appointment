@@ -403,6 +403,9 @@ final class AccountService
             'updated_at'           => Dates::utcStamp(),
         ], 'id = :id', ['id' => $userId]);
 
+        // Sign out other devices that were kept in with "remember me".
+        Database::delete('remember_tokens', 'user_id = :uid', ['uid' => $userId]);
+
         AuditService::log('change_password', 'Security', 'Changed their own password.', 'user', $userId);
 
         return ['ok' => true, 'message' => 'Your password has been updated.'];

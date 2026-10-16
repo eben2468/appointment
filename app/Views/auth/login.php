@@ -16,7 +16,8 @@ use App\Support\Ui;
 
     <div class="field<?= isset($errors['identifier']) ? ' is-invalid' : '' ?>">
         <label class="sr-only" for="identifier">Email address or username</label>
-        <div class="input-group">
+        <div class="input-group auth-box">
+            <span class="auth-box__icon" aria-hidden="true"><?= Ui::icon('mail') ?></span>
             <input class="input" type="text" id="identifier" name="identifier"
                    value="<?= Ui::e($old['identifier'] ?? '') ?>"
                    autocomplete="username" required autofocus
@@ -29,7 +30,8 @@ use App\Support\Ui;
 
     <div class="field<?= isset($errors['password']) ? ' is-invalid' : '' ?>">
         <label class="sr-only" for="password">Password</label>
-        <div class="input-group">
+        <div class="input-group auth-box">
+            <span class="auth-box__icon" aria-hidden="true"><?= Ui::icon('lock') ?></span>
             <input class="input" type="password" id="password" name="password"
                    autocomplete="current-password" required
                    placeholder="Password">
@@ -41,16 +43,18 @@ use App\Support\Ui;
         <?php endif; ?>
     </div>
 
-    <label class="check auth__remember">
-        <input type="checkbox" name="remember" value="1">
-        <span class="check__text"><span class="check__title">Keep me signed in</span></span>
-    </label>
+    <div class="auth__row">
+        <label class="check auth__remember">
+            <input type="checkbox" name="remember" value="1">
+            <span class="check__text"><span class="check__title">Keep me signed in</span></span>
+        </label>
+
+        <a class="auth__forgot" href="<?= Ui::e(Url::to('/forgot-password')) ?>">Forgot password?</a>
+    </div>
 
     <button type="submit" class="btn btn--primary btn--lg btn--block">
         <span>Log in</span><?= Ui::icon('arrow-right') ?>
     </button>
-
-    <a class="auth__forgot" href="<?= Ui::e(Url::to('/forgot-password')) ?>">Forgot password?</a>
 </form>
 
 <?php if ($demoAccounts !== []): ?>

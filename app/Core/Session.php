@@ -35,7 +35,7 @@ final class Session
             'lifetime' => 0,                       // browser-session cookie
             'path'     => Url::basePath() ?: '/',
             'domain'   => '',
-            'secure'   => Env::bool('SESSION_SECURE', false),
+            'secure'   => Url::secureCookies(),
             'httponly' => true,
             'samesite' => (string) Env::get('COOKIE_SAMESITE', 'Lax'),
         ]);

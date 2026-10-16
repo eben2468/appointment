@@ -47,14 +47,14 @@ $initials = substr($initials, 0, 3) ?: 'VVU';
 </head>
 <body>
 <div class="auth">
-    <aside class="auth__aside<?= $photo !== null ? ' auth__aside--photo' : '' ?>">
-        <?php if ($photo !== null): ?>
-            <div class="auth__photo" style="background-image:url('<?= Ui::e($photo) ?>')" aria-hidden="true"></div>
-        <?php endif; ?>
+    <?php if ($photo !== null): ?>
+        <div class="auth__photo" style="background-image:url('<?= Ui::e($photo) ?>')" aria-hidden="true"></div>
+    <?php endif; ?>
 
-        <div class="auth__scrim" style="opacity:<?= Ui::e((string) round($scrim, 3)) ?>" aria-hidden="true"></div>
+    <div class="auth__scrim" style="opacity:<?= Ui::e((string) round($scrim, 3)) ?>" aria-hidden="true"></div>
 
-        <div class="auth__stage">
+    <main class="auth__panel" id="main-content">
+        <header class="auth__brand">
             <span class="auth__mark<?= $logo !== null ? ' auth__mark--image' : '' ?>">
                 <?php if ($logo !== null): ?>
                     <img src="<?= Ui::e($logo) ?>" alt="">
@@ -63,21 +63,23 @@ $initials = substr($initials, 0, 3) ?: 'VVU';
                 <?php endif; ?>
             </span>
 
-            <span class="auth__kicker"><?= Ui::e($university) ?></span>
-            <span class="auth__wordmark">Appointments</span>
-            <span class="auth__tagline"><?= Ui::e($office) ?></span>
-        </div>
+            <span class="auth__brand-rule" aria-hidden="true"></span>
 
-        <div class="auth__foot">
-            &copy; <?= Dates::now()->format('Y') ?> <?= Ui::e($university) ?>. All rights reserved.
-        </div>
-    </aside>
+            <span class="auth__brand-text">
+                <span class="auth__kicker"><?= Ui::e($university) ?></span>
+                <span class="auth__wordmark">Appointments</span>
+                <span class="auth__tagline"><?= Ui::e($office) ?></span>
+            </span>
+        </header>
 
-    <main class="auth__panel" id="main-content">
         <div class="auth__card">
             <?= $__content ?>
         </div>
     </main>
+
+    <footer class="auth__foot">
+        &copy; <?= Dates::now()->format('Y') ?> <?= Ui::e($university) ?>. All rights reserved.
+    </footer>
 </div>
 
 <?php if (!empty($flashes)): ?>

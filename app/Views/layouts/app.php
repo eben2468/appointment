@@ -24,7 +24,7 @@ $pageTitle = ($title ?? 'Dashboard') . ' · ' . ($appName ?? 'EAMS');
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="<?= Ui::e(Csrf::token()) ?>">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#0B1F3A">
+    <meta name="theme-color" content="#1E3A8A">
     <title><?= Ui::e($pageTitle) ?></title>
     <link rel="stylesheet" href="<?= Ui::e(Url::asset('css/app.css')) ?>">
     <?= Ui::faviconTags() ?>

@@ -7,12 +7,12 @@
       <stop offset="1" stop-color="#F0F5FD"/>
     </linearGradient>
     <linearGradient id="sc-head" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="0" stop-color="#1E3A8A"/>
       <stop offset="1" stop-color="#1557B0"/>
     </linearGradient>
   </defs>
 
-  <ellipse cx="160" cy="212" rx="118" ry="12" fill="#0B1F3A" fill-opacity=".05"/>
+  <ellipse cx="160" cy="212" rx="118" ry="12" fill="#1E3A8A" fill-opacity=".05"/>
 
   <!-- Back sheet -->
   <rect x="66" y="34" width="176" height="150" rx="8" fill="#DCE8FA"/>
@@ -37,18 +37,18 @@
     <rect x="68" y="144" width="26" height="20" rx="3"/>
     <rect x="102" y="144" width="26" height="20" rx="3"/>
   </g>
-  <rect x="102" y="116" width="26" height="20" rx="3" fill="#0B1F3A"/>
+  <rect x="102" y="116" width="26" height="20" rx="3" fill="#1E3A8A"/>
   <rect x="136" y="144" width="60" height="20" rx="3" fill="#C9A227" fill-opacity=".32"/>
 
   <!-- Clock -->
   <circle cx="236" cy="152" r="46" fill="#FFFFFF" stroke="#D0D5DD"/>
-  <circle cx="236" cy="152" r="46" fill="none" stroke="#0B1F3A" stroke-opacity=".10"/>
+  <circle cx="236" cy="152" r="46" fill="none" stroke="#1E3A8A" stroke-opacity=".10"/>
   <g stroke="#A6C2EA" stroke-linecap="round" stroke-width="2">
     <path d="M236 114v6M236 184v6M198 152h6M268 152h6"/>
   </g>
-  <path d="M236 152V128" stroke="#0B1F3A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M236 152V128" stroke="#1E3A8A" stroke-width="3" stroke-linecap="round"/>
   <path d="M236 152l17 12" stroke="#C9A227" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="236" cy="152" r="3.5" fill="#0B1F3A"/>
+  <circle cx="236" cy="152" r="3.5" fill="#1E3A8A"/>
 
   <!-- Confirmation tick -->
   <circle cx="76" cy="176" r="18" fill="#067647" fill-opacity=".12"/>

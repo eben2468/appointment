@@ -16,6 +16,12 @@ $logo = $logoUrl ?? null;
 $contactEmail = (string) Settings::get('contact_email', '');
 $contactPhone = (string) Settings::get('contact_phone', '');
 $address      = (string) Settings::get('office_address', '');
+
+// The homepage carries its own full-bleed banner; every other portal page
+// opens on a band of the campus photograph that its heading stands on.
+$isHome     = isset($request) && $request->path() === '/appointment';
+$bandPhoto  = Settings::isReady() ? (Settings::portalImageUrl('hero') ?? Settings::loginImageUrl()) : null;
+$portalAttr = $bandPhoto !== null ? ' style="--portal-photo:url(\'' . Ui::e($bandPhoto) . '\')"' : '';
 ?>
 <!doctype html>
 <html lang="en" data-base="<?= Ui::e(Url::basePath()) ?>">
@@ -23,7 +29,7 @@ $address      = (string) Settings::get('office_address', '');
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="<?= Ui::e(Csrf::token()) ?>">
-    <meta name="theme-color" content="#0B1F3A">
+    <meta name="theme-color" content="#1E3A8A">
     <meta name="description" content="Request an appointment with the Vice-Chancellor of <?= Ui::e($universityName ?? 'Valley View University') ?>.">
     <title><?= Ui::e(($title ?? 'Appointments') . ' · ' . ($officeName ?? 'Office of the Vice-Chancellor')) ?></title>
     <link rel="stylesheet" href="<?= Ui::e(Url::asset('css/app.css')) ?>">
@@ -32,7 +38,7 @@ $address      = (string) Settings::get('office_address', '');
 <body>
 <a class="skip-link" href="#main-content">Skip to the main content</a>
 
-<div class="portal">
+<div class="portal <?= $isHome ? 'portal--home' : 'portal--inner' ?>"<?= $portalAttr ?>>
     <header class="portal__masthead">
         <div class="portal__masthead-inner">
             <a class="portal__identity" href="<?= Ui::e(Url::to('/appointment')) ?>" style="color:inherit">
@@ -51,7 +57,7 @@ $address      = (string) Settings::get('office_address', '');
 
             <nav class="portal__nav" aria-label="Portal">
                 <a href="<?= Ui::e(Url::to('/appointment')) ?>"
-                   class="<?= Url::isActive('/appointment') && !Url::isActive('/appointment/request') && !Url::isActive('/appointment/status') ? 'is-active' : '' ?>">Home</a>
+                   class="<?= $isHome ? 'is-active' : '' ?>">Home</a>
                 <a href="<?= Ui::e(Url::to('/appointment/request')) ?>"
                    class="<?= Url::isActive('/appointment/request') ? 'is-active' : '' ?>">
                     <span class="portal__nav-long">Request an appointment</span>

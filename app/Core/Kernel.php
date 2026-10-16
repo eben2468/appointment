@@ -29,6 +29,10 @@ final class Kernel
 
         $this->configureErrorHandling();
 
+        if (PHP_SAPI !== 'cli') {
+            header_remove('X-Powered-By'); // do not advertise the PHP version
+        }
+
         foreach (['logs', 'sessions', 'cache', 'uploads', 'backups', 'public/branding', 'public/qr'] as $dir) {
             Path::ensure(Path::storage($dir));
         }
@@ -85,8 +89,9 @@ final class Kernel
                 return;
             }
 
-            // Once installed, the installer refuses to run again.
-            if ($this->isInstalled() && str_starts_with($path, '/install') && !Auth::isAdmin()) {
+            // Once installed, the installer refuses to run again — for everyone.
+            // It rewrites .env, so it must never be reachable on a live system.
+            if ($this->isInstalled() && str_starts_with($path, '/install')) {
                 $this->renderError(403, 'The installer has been disabled because the system is already installed.');
 
                 return;
@@ -166,15 +171,37 @@ final class Kernel
             return $installed;
         }
 
+        // The lock file is authoritative. Without it, a database outage would
+        // make the system look uninstalled and expose the installer to anyone.
+        if (is_file(self::installLock())) {
+            return $installed = true;
+        }
+
         if (!is_file(Path::root('.env'))) {
             return $installed = false;
         }
 
         try {
-            return $installed = Database::tableExists('users') && Database::tableExists('settings');
+            $installed = Database::tableExists('users') && Database::tableExists('settings');
         } catch (\Throwable) {
             return $installed = false;
         }
+
+        if ($installed) {
+            self::writeInstallLock();
+        }
+
+        return $installed;
+    }
+
+    public static function installLock(): string
+    {
+        return Path::storage('installed.lock');
+    }
+
+    public static function writeInstallLock(): void
+    {
+        @file_put_contents(self::installLock(), 'Installed ' . gmdate('c') . PHP_EOL, LOCK_EX);
     }
 
     private function isInstallPath(string $path): bool

@@ -21,7 +21,7 @@ $scheduled = in_array($appointment['status'], ['confirmed', 'rescheduled', 'chec
 $closed    = in_array($appointment['status'], ['completed', 'declined', 'cancelled', 'no_show'], true);
 ?>
 <div class="stack">
-    <div class="row row--between row--top">
+    <div class="row row--between row--top portal-title">
         <div>
             <?= Ui::breadcrumbs([
                 ['label' => 'Appointments', 'href' => '/appointment'],

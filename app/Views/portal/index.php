@@ -107,18 +107,22 @@ $steps = [
     <?php // ------------------------------------ the practical facts, lifted up ?>
     <section class="lp-bar" aria-label="At a glance">
         <div class="lp-bar__item">
+            <span class="lp-bar__icon" aria-hidden="true"><?= Ui::icon('calendar-check') ?></span>
             <span class="lp-bar__label">Earliest date</span>
             <span class="lp-bar__value"><?= Ui::e($earliest) ?></span>
         </div>
         <div class="lp-bar__item">
+            <span class="lp-bar__icon" aria-hidden="true"><?= Ui::icon('clock') ?></span>
             <span class="lp-bar__label">Notice required</span>
             <span class="lp-bar__value"><?= $notice ?> hours</span>
         </div>
         <div class="lp-bar__item">
+            <span class="lp-bar__icon" aria-hidden="true"><?= Ui::icon('calendar') ?></span>
             <span class="lp-bar__label">Booking horizon</span>
             <span class="lp-bar__value"><?= $horizon ?> days ahead</span>
         </div>
         <div class="lp-bar__item">
+            <span class="lp-bar__icon" aria-hidden="true"><?= Ui::icon('check-circle') ?></span>
             <span class="lp-bar__label">Requests</span>
             <span class="lp-bar__value <?= $portalOpen ? 'is-open' : 'is-closed' ?>">
                 <?= $portalOpen ? 'Open' : 'Closed' ?>

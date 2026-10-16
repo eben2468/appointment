@@ -325,7 +325,7 @@ final class Mailer
           background-image:linear-gradient(90deg,#A67F14 0%,#C9A227 22%,#F0D77A 50%,#C9A227 78%,#A67F14 100%); }
   .body { padding:32px; font:400 15px/1.65 Helvetica,Arial,sans-serif; color:#293445; }
   .body p { margin:0 0 15px; }
-  .body h2 { font:600 17px/1.4 Helvetica,Arial,sans-serif; color:#0B1F3A; margin:24px 0 10px; }
+  .body h2 { font:600 17px/1.4 Helvetica,Arial,sans-serif; color:#1E3A8A; margin:24px 0 10px; }
   table.detail { width:100%; margin:20px 0; border:1px solid #e2e7ee; }
   table.detail th { width:38%; text-align:left; padding:10px 14px; background:#f6f8fb;
                     border-bottom:1px solid #e2e7ee; font:600 13px/1.4 Helvetica,Arial,sans-serif;
@@ -341,7 +341,7 @@ final class Mailer
   .centre { text-align:center; }
   .caption { font:400 12px/1.6 Helvetica,Arial,sans-serif; color:#7b8798; }
   .code { display:inline-block; padding:12px 22px; background:#f2f5f9; border:1px solid #d8e0ea;
-          font:700 26px/1 'Courier New',monospace; letter-spacing:.22em; color:#0B1F3A; }
+          font:700 26px/1 'Courier New',monospace; letter-spacing:.22em; color:#1E3A8A; }
   .code-inline { font:600 14px/1 'Courier New',monospace; background:#f2f5f9; padding:3px 7px;
                  border:1px solid #d8e0ea; }
   .footer { padding:22px 32px; background:#f6f8fb; border-top:1px solid #e2e7ee;

@@ -99,8 +99,8 @@
 
 :root {
     /* Deep Navy — institutional authority: sidebar, primary buttons, titling */
-    --navy-900: #071729;
-    --navy-800: #0B1F3A;
+    --navy-900: #19337A;
+    --navy-800: #1E3A8A;
     --navy-700: #1557B0;   /* Royal Blue — the interactive voice */
     --navy-600: #1E5CB5;
     --navy-300: #A6C2EA;
@@ -151,10 +151,10 @@
     --r-pill: 999px;
 
     /* Elevation — tonal layers first, ambient shadow second */
-    --shadow-xs: 0 1px 2px rgba(11, 31, 58, .04);
-    --shadow-sm: 0 1px 3px rgba(11, 31, 58, .06), 0 1px 2px rgba(11, 31, 58, .04);
-    --shadow-md: 0 4px 12px rgba(11, 31, 58, .07), 0 2px 4px -2px rgba(11, 31, 58, .04);
-    --shadow-lg: 0 12px 32px rgba(11, 31, 58, .12), 0 4px 10px -6px rgba(11, 31, 58, .08);
+    --shadow-xs: 0 1px 2px rgba(30, 58, 138, .04);
+    --shadow-sm: 0 1px 3px rgba(30, 58, 138, .06), 0 1px 2px rgba(30, 58, 138, .04);
+    --shadow-md: 0 4px 12px rgba(30, 58, 138, .07), 0 2px 4px -2px rgba(30, 58, 138, .04);
+    --shadow-lg: 0 12px 32px rgba(30, 58, 138, .12), 0 4px 10px -6px rgba(30, 58, 138, .08);
 
     /* Typography — one family, used across display, interface and titling.
        Platform stacks remain as fallbacks for anyone who blocks web fonts. */
@@ -535,7 +535,7 @@ p:last-child { margin-bottom: 0; }
     z-index: 40;
     /* The same weave as the masthead, over the institutional gradient. */
     background-image: url("../img/pattern-weave.svg"),
-                      linear-gradient(178deg, #0C2444 0%, #0B2140 46%, #091C38 100%);
+                      linear-gradient(178deg, #1E3A8A 0%, #1E3A8A 46%, #19337A 100%);
     background-size: 72px 72px, auto;
 }
 
@@ -697,7 +697,7 @@ p:last-child { margin-bottom: 0; }
 .sidebar-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(11, 33, 64, .45);
+    background: rgba(30, 58, 138, .45);
     backdrop-filter: blur(1px);
     z-index: 39;
     opacity: 0;
@@ -1936,7 +1936,7 @@ tr:hover .row-actions,
     place-items: start center;
     padding: 4vh 1rem 6vh;
     overflow-y: auto;
-    background: rgba(11, 33, 64, .42);
+    background: rgba(30, 58, 138, .42);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--t-base) var(--ease);
@@ -2032,7 +2032,7 @@ tr:hover .row-actions,
     position: fixed;
     inset: 0;
     z-index: 115;
-    background: rgba(11, 33, 64, .38);
+    background: rgba(30, 58, 138, .38);
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--t-base) var(--ease);
@@ -3735,9 +3735,9 @@ a.schedule__item:hover .schedule__card {
 
 .portal__masthead {
     position: relative;
-    background-color: #0A1E3A;
+    background-color: #1E3A8A;
     background-image: url("../img/pattern-weave.svg"),
-                      linear-gradient(180deg, #103058 0%, #0A1E3A 100%);
+                      linear-gradient(180deg, #2747A3 0%, #1E3A8A 100%);
     background-size: 72px 72px, auto;
     color: #fff;
 }
@@ -3889,7 +3889,7 @@ a.schedule__item:hover .schedule__card {
 }
 
 .portal__foot {
-    background: #0A1D38;
+    background: #19337A;
     color: #8AA0C0;
     font-size: .8rem;
     padding: 1.6rem 1.5rem;
@@ -3938,7 +3938,7 @@ a.schedule__item:hover .schedule__card {
     border-radius: var(--r-lg);
     background:
         radial-gradient(125% 150% at 84% 6%, rgba(45, 84, 142, .78) 0%, rgba(18, 48, 92, 0) 60%),
-        linear-gradient(152deg, #163D70 0%, #0E2A50 48%, #071730 100%);
+        linear-gradient(152deg, #2747A3 0%, #1E3A8A 48%, #19337A 100%);
     box-shadow: var(--shadow-lg);
     color: #C7D4E6;
 }
@@ -4159,7 +4159,7 @@ a.schedule__item:hover .schedule__card {
     font-family: var(--font-serif);
     font-size: .92rem;
     font-weight: 600;
-    box-shadow: 0 6px 14px -6px rgba(11, 33, 64, .65);
+    box-shadow: 0 6px 14px -6px rgba(30, 58, 138, .65);
 }
 
 /* The gold ring says these are one sequence, not four separate cards. */
@@ -4286,9 +4286,9 @@ a.schedule__item:hover .schedule__card {
 /* Without a photograph the panel carries the institutional light instead. */
 .lp-hero:not(.lp-hero--photo) {
     background-image:
-        radial-gradient(120% 120% at 88% -10%, rgba(30, 92, 181, .55) 0%, rgba(11, 31, 58, 0) 60%),
-        radial-gradient(90% 90% at 0% 110%, rgba(201, 162, 39, .22) 0%, rgba(11, 31, 58, 0) 58%),
-        linear-gradient(150deg, rgba(18, 55, 97, .93) 0%, rgba(11, 31, 58, .90) 55%, rgba(6, 21, 39, .95) 100%),
+        radial-gradient(120% 120% at 88% -10%, rgba(30, 92, 181, .55) 0%, rgba(30, 58, 138, 0) 60%),
+        radial-gradient(90% 90% at 0% 110%, rgba(201, 162, 39, .22) 0%, rgba(30, 58, 138, 0) 58%),
+        linear-gradient(150deg, rgba(18, 55, 97, .93) 0%, rgba(30, 58, 138, .90) 55%, rgba(24, 46, 110, .95) 100%),
         url("../img/art-campus.svg");
     background-position: center, center, center, right bottom;
     background-size: cover, cover, cover, 58% auto;
@@ -4300,7 +4300,7 @@ a.schedule__item:hover .schedule__card {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(115deg, #071729 0%, rgba(11, 31, 58, .82) 46%, rgba(21, 87, 176, .55) 100%);
+    background: linear-gradient(115deg, #19337A 0%, rgba(30, 58, 138, .82) 46%, rgba(21, 87, 176, .55) 100%);
 }
 
 .lp-hero:not(.lp-hero--photo) .lp-hero__scrim { opacity: .35 !important; }
@@ -4313,8 +4313,8 @@ a.schedule__item:hover .schedule__card {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(90deg, rgba(4, 14, 26, .74) 0%, rgba(4, 14, 26, .5) 34%,
-                                        rgba(4, 14, 26, .12) 62%, rgba(4, 14, 26, 0) 78%);
+    background: linear-gradient(90deg, rgba(24, 46, 110, .74) 0%, rgba(24, 46, 110, .5) 34%,
+                                        rgba(24, 46, 110, .12) 62%, rgba(24, 46, 110, 0) 78%);
 }
 
 .lp-hero__inner { position: relative; max-width: 41rem; }
@@ -4541,7 +4541,7 @@ a.schedule__item:hover .schedule__card {
 
 .lp-split__figure.is-drawn {
     background-image:
-        linear-gradient(150deg, rgba(21, 87, 176, .10), rgba(11, 31, 58, .06)),
+        linear-gradient(150deg, rgba(21, 87, 176, .10), rgba(30, 58, 138, .06)),
         url("../img/art-portico.svg");
     background-size: cover;
 }
@@ -4630,11 +4630,11 @@ a.schedule__item:hover .schedule__card {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(115deg, rgba(11, 31, 58, .90) 0%, rgba(21, 87, 176, .78) 100%);
+    background: linear-gradient(115deg, rgba(30, 58, 138, .90) 0%, rgba(21, 87, 176, .78) 100%);
 }
 
 .lp-cta:not(.lp-cta--photo) .lp-cta__scrim {
-    background: linear-gradient(115deg, #0B1F3A 0%, #1557B0 100%);
+    background: linear-gradient(115deg, #1E3A8A 0%, #1557B0 100%);
 }
 
 .lp-cta__inner { display: flex; align-items: center; gap: 1.5rem; }
@@ -4755,301 +4755,355 @@ a.schedule__item:hover .schedule__card {
 
 /* The sign-in screen is the first thing anyone sees of the system, so it is
    built as a piece of the institution rather than as a form on a page: the
-   scene at full bleed under a dark overlay with the wordmark standing on it,
-   and a quiet white column beside it carrying nothing but the form. */
+   campus at full bleed under a deep navy veil, and a single centred column
+   standing on it — the crest and name, a bold greeting, then the form drawn
+   in fine white outline so the scene shows through every control. */
 
 .auth {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(360px, 34%, 470px);
-    background: var(--surface);
-}
-
-/* ------------------------------------------------ the institutional scene */
-
-.auth__aside {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 3.5rem 3rem 2.25rem;
-    text-align: center;
-    color: #C6D5EA;
-    background: linear-gradient(150deg, #1A63C0 0%, #12467F 46%, #0B1F3A 100%);
-}
-
-/* The drawn campus, carried until a photograph is uploaded in Settings. */
-.auth__aside::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: url("../img/art-campus.svg") center bottom / cover no-repeat;
-    pointer-events: none;
-}
-
-/* The weave, as on the portal masthead, laid over the scene at a whisper. */
-.auth__aside::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    background-image: url("../img/pattern-weave.svg");
-    background-size: 72px 72px;
-    opacity: .16;
-    pointer-events: none;
+    color: #fff;
+    background:
+        url("../img/art-campus.svg") center bottom / cover no-repeat,
+        linear-gradient(150deg, #1A63C0 0%, #12467F 46%, #0B1F3A 100%);
+    background-color: #0B1F3A;
 }
 
 /* The photograph the office uploads, drawn full-bleed behind everything. */
 .auth__photo {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -2;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
 
-/* The dark overlay. It is always laid down — over the photograph, or over the
-   drawn campus when none has been uploaded — and its strength is the figure
-   set in Settings, so a bright picture can be pushed further back without
-   anyone touching the stylesheet. */
+/* The veil. Always laid down, over the photograph or the drawn campus, and
+   its strength is the figure set in Settings. A floor of tint is kept under
+   it so white text holds its contrast even when the setting is turned low. */
 .auth__scrim {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: -1;
     background:
-        radial-gradient(115% 85% at 50% 8%, rgba(11, 31, 58, .52) 0%, rgba(6, 19, 35, .96) 100%),
-        linear-gradient(155deg, rgba(21, 87, 176, .60) 0%, rgba(11, 31, 58, .92) 52%, rgba(6, 19, 35, 1) 100%);
+        linear-gradient(180deg, rgba(8, 36, 66, .82) 0%, rgba(9, 40, 72, .78) 45%, rgba(5, 22, 42, .94) 100%);
     pointer-events: none;
 }
 
-/* With a photograph in place the drawn campus would only fight it. */
-.auth__aside--photo::before { display: none; }
-.auth__aside--photo::after { opacity: .1; }
+.auth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(9, 42, 78, .52);
+    pointer-events: none;
+}
 
-/* The wordmark block sits at the head of the scene, not in the middle of
-   it, so it reads before anything else on the page. */
-.auth__stage {
-    position: relative;
-    z-index: 3;
-    margin: 0;
+/* --------------------------------------------------------- the column */
+
+.auth__panel {
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 32rem;
+    justify-content: center;
+    padding: 3.5rem 1.5rem 2rem;
 }
 
-/* The uploaded logo, or the initials of the institution, above the wordmark. */
+/* Crest | name — one line, centred, divided by a hairline as on the
+   reference design. */
+.auth__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-bottom: 2.4rem;
+    max-width: 100%;
+}
+
 .auth__mark {
-    width: 86px;
-    height: 86px;
+    flex: 0 0 auto;
+    width: 64px;
+    height: 64px;
     display: grid;
     place-items: center;
-    margin-bottom: 1.5rem;
     border-radius: 50%;
-    border: 1px solid rgba(230, 206, 124, .5);
-    background: rgba(255, 255, 255, .07);
-    box-shadow:
-        0 18px 44px -20px rgba(0, 0, 0, .85),
-        inset 0 0 0 6px rgba(255, 255, 255, .04);
-    backdrop-filter: blur(3px);
-    font-family: var(--font-serif);
-    font-size: 1.45rem;
+    border: 1px solid rgba(255, 255, 255, .55);
+    background: rgba(255, 255, 255, .06);
+    font-size: 1.15rem;
     font-weight: 700;
     letter-spacing: .08em;
-    color: var(--gold-300);
+    color: #fff;
 }
 
 .auth__mark--image {
-    padding: 15px;
-    background: rgba(255, 255, 255, .94);
-    border-color: rgba(255, 255, 255, .7);
+    padding: 10px;
+    background: rgba(255, 255, 255, .95);
+    border-color: rgba(255, 255, 255, .8);
 }
 
 .auth__mark img { width: 100%; height: 100%; object-fit: contain; }
 
+.auth__brand-rule {
+    flex: 0 0 auto;
+    width: 1px;
+    align-self: stretch;
+    min-height: 52px;
+    background: rgba(255, 255, 255, .45);
+}
+
+.auth__brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    text-align: left;
+}
+
 .auth__kicker {
-    font-size: .8rem;
+    font-size: .68rem;
     font-weight: 600;
-    letter-spacing: .24em;
+    letter-spacing: .2em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, .8);
+    color: rgba(255, 255, 255, .78);
 }
 
 .auth__wordmark {
-    margin-top: .5rem;
-    font-size: clamp(2.1rem, 1rem + 3.3vw, 3.5rem);
+    margin-top: .1rem;
+    font-size: 1.55rem;
     font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: .1em;
+    line-height: 1.1;
+    letter-spacing: .08em;
     text-transform: uppercase;
     color: #fff;
-    text-shadow: 0 16px 40px rgba(0, 0, 0, .55);
 }
 
-/* The office, under a short gold rule — the one place gold is spent here. */
 .auth__tagline {
-    position: relative;
-    margin-top: .95rem;
-    padding-top: .95rem;
-    font-size: .78rem;
+    margin-top: .2rem;
+    font-size: .68rem;
     font-weight: 600;
-    letter-spacing: .2em;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--gold-300);
 }
 
-.auth__tagline::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 66px;
-    height: 2px;
-    transform: translateX(-50%);
-    border-radius: var(--r-pill);
-    background: linear-gradient(90deg, rgba(201, 162, 39, 0), var(--gold-600), rgba(201, 162, 39, 0));
-}
+/* --------------------------------------------------------- the form */
 
-.auth__foot {
-    margin-top: auto;
-    position: relative;
-    z-index: 3;
-    font-size: .73rem;
-    line-height: 1.7;
-    letter-spacing: .04em;
-    color: rgba(198, 213, 234, .6);
-}
-
-/* --------------------------------------------------------- the form side */
-
-.auth__panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3rem 2.75rem;
-    background: var(--surface);
-    box-shadow: -20px 0 48px -36px rgba(11, 31, 58, .65);
-}
-
-/* No card and no border: at this width the white column is the card. */
 .auth__card {
-    width: 100%;
-    max-width: 342px;
+    width: min(100%, 440px);
+    text-align: center;
 }
 
 .auth__card h1 {
-    margin-bottom: .9rem;
-    text-align: center;
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--navy-800);
+    /* Allowed to run wider than the form, so a longer heading stays on one line. */
+    margin: 0 calc((100% - min(92vw, 680px)) / 2) .55rem;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, .35);
 }
-
-/* With nothing between it and the form, the heading takes its own air. */
-.auth__card h1 + form { display: block; margin-top: 2.2rem; }
 
 .auth__card > p {
-    text-align: center;
-    color: var(--ink-500);
-    font-size: .87rem;
-    line-height: 1.65;
-    margin-bottom: 2rem;
+    margin: 0 auto 2.2rem;
+    max-width: 30rem;
+    font-size: .92rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, .78);
 }
 
-/* Underlined fields: a rule to write on rather than a box to fill in. */
-.auth__card .field { margin-bottom: 1.4rem; }
+.auth__card > p strong { color: #fff; }
 
+.auth__card h1 + form { display: block; margin-top: 2.4rem; }
+
+.auth__card form { text-align: left; }
+
+.auth__card .field { margin-bottom: 1.35rem; }
+
+.auth__card .field__label {
+    color: rgba(255, 255, 255, .88);
+    font-weight: 600;
+}
+
+.auth__card .field__label .req { color: var(--gold-300); }
+.auth__card .field__hint { color: rgba(255, 255, 255, .62); }
+
+.auth__card .field__error {
+    color: #FFC9C2;
+}
+
+/* Every text box is an outlined frame on the scene. */
 .auth__card .input {
-    min-height: 44px;
-    padding: .5rem 0;
-    font-size: .9rem;
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    box-shadow: inset 0 -1px 0 var(--line-strong);
-    transition: box-shadow var(--t-base) var(--ease);
+    min-height: 54px;
+    padding: .7rem 1rem;
+    font-size: .95rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 2px;
+    box-shadow: none;
+    transition: border-color var(--t-base) var(--ease), background var(--t-base) var(--ease);
 }
 
-.auth__card .input::placeholder {
-    color: var(--ink-400);
-    letter-spacing: .01em;
-}
+.auth__card .input::placeholder { color: rgba(255, 255, 255, .85); font-weight: 600; }
+.auth__card .input:hover:not(:disabled) { border-color: rgba(255, 255, 255, .85); }
 
-.auth__card .input:hover:not(:disabled) { box-shadow: inset 0 -1px 0 var(--navy-300); }
-.auth__card .input:focus { box-shadow: inset 0 -2px 0 var(--navy-700); }
+.auth__card .input:focus {
+    outline: none;
+    border-color: #fff;
+    background: rgba(255, 255, 255, .09);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .14);
+}
 
 .auth__card .is-invalid .input,
 .auth__card .input.is-invalid {
+    background: rgba(255, 255, 255, .04);
+    border-color: #FF8A7A;
+    box-shadow: none;
+}
+
+/* Browser autofill would otherwise paint the box pale yellow. */
+.auth__card .input:-webkit-autofill,
+.auth__card .input:-webkit-autofill:hover,
+.auth__card .input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    caret-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px rgba(12, 42, 74, .96) inset;
+    transition: background-color 9999s ease-out;
+}
+
+/* The framed field with its icon cell: [ icon | input ]. */
+.auth-box { position: relative; }
+
+.auth-box__icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 56px;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: rgba(255, 255, 255, .9);
+}
+
+.auth-box__icon::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    right: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, .5);
+}
+
+.auth-box__icon svg.icon { width: 1.2rem; height: 1.2rem; }
+
+.auth__card .auth-box .input { padding-left: 74px; }
+.auth__card .input-group .input { padding-right: 3rem; border-radius: 2px; }
+
+.auth__card .password-toggle {
+    right: .5rem;
+    color: rgba(255, 255, 255, .8);
     background: transparent;
-    box-shadow: inset 0 -2px 0 var(--danger);
 }
 
-/* Room at the end of the rule for the show-password control. */
-.auth__card .input-group .input { padding-right: 2.4rem; }
-/* Flush with the end of the rule: a negative offset here pushes the card,
-   and with it the page, a few pixels wider than the screen on a handset. */
-.auth__card .password-toggle { right: 0; }
+.auth__card .password-toggle:hover { color: #fff; background: rgba(255, 255, 255, .1); }
 
-.auth__card .input-group.has-lead .input { padding-left: 1.85rem; }
-.auth__card .input-group svg.icon.lead { left: 0; }
-
-.auth__remember {
-    margin: -.2rem 0 1.7rem;
-    font-size: .82rem;
-    color: var(--ink-500);
+/* "Keep me signed in" at the start of the line, the forgotten-password
+   link at its end. */
+.auth__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    margin: -.1rem 0 2rem;
 }
 
-.auth__remember .check__title { font-weight: 500; color: var(--ink-500); }
+.auth__remember { margin: 0; font-size: .84rem; }
 
-/* The one filled control on the page, and the only pill. */
-.auth__card .btn--primary.btn--block {
-    min-height: 48px;
-    border-radius: var(--r-pill);
-    font-size: .78rem;
+.auth__remember .check__title { font-weight: 500; color: rgba(255, 255, 255, .92); }
+
+.auth__card .auth__remember input[type="checkbox"] {
+    accent-color: #fff;
+}
+
+.auth__forgot {
+    font-size: .84rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .92);
+}
+
+.auth__forgot:hover { color: #fff; text-decoration: underline; }
+
+/* The buttons: a white outline, centred, in tracked capitals. */
+.auth__card .btn--primary {
+    display: flex;
+    width: auto;
+    min-width: 210px;
+    min-height: 50px;
+    margin: 0 auto;
+    padding: .7rem 2rem;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: .8rem;
     font-weight: 700;
-    letter-spacing: .16em;
+    letter-spacing: .14em;
     text-transform: uppercase;
-    background: linear-gradient(180deg, #1B66C6 0%, #14509C 100%);
-    border-color: #14509C;
-    box-shadow: 0 14px 26px -14px rgba(21, 87, 176, .85);
+    color: #fff;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    box-shadow: none;
 }
 
-.auth__card .btn--primary.btn--block:hover {
-    background: linear-gradient(180deg, #2472D6 0%, #175BB0 100%);
-    border-color: #175BB0;
+.auth__card .btn--primary:hover {
+    color: var(--navy-800);
+    background: #fff;
+    border-color: #fff;
 }
 
 .auth__card .btn--primary svg.icon { width: .95rem; height: .95rem; }
 
-.auth__forgot {
-    display: block;
-    margin-top: 1.15rem;
-    text-align: center;
-    font-size: .79rem;
-    font-weight: 600;
-    letter-spacing: .03em;
-    color: var(--gold-700);
+.auth__card .btn--ghost {
+    color: rgba(255, 255, 255, .88);
+    background: transparent;
+    border-color: transparent;
 }
 
-.auth__forgot:hover { color: var(--gold-800); }
+.auth__card .btn--ghost:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+
+/* Notices sit on the scene as frosted panels. */
+.auth__card .notice {
+    margin-top: 2rem;
+    text-align: left;
+    color: rgba(255, 255, 255, .85);
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(6px);
+}
+
+.auth__card .notice__title { color: #fff; }
+.auth__card .notice svg.icon { color: var(--gold-300); }
 
 /* A quiet rule with a word in it, between the form and the alternatives. */
 .auth__or {
     display: flex;
     align-items: center;
     gap: .9rem;
-    margin: 2rem 0 1.1rem;
+    margin: 2.2rem 0 1.1rem;
     font-size: .68rem;
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: var(--ink-400);
+    color: rgba(255, 255, 255, .6);
 }
 
 .auth__or::before,
@@ -5057,41 +5111,57 @@ a.schedule__item:hover .schedule__card {
     content: "";
     flex: 1 1 auto;
     height: 1px;
-    background: var(--line);
+    background: rgba(255, 255, 255, .22);
 }
 
 .auth__meta {
-    margin-top: 2rem;
+    margin-top: 2.2rem;
     padding-top: 1.3rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(255, 255, 255, .2);
     font-size: .85rem;
-    color: var(--ink-500);
+    color: rgba(255, 255, 255, .72);
+    text-align: left;
 }
 
-.auth__meta a { font-weight: 600; }
+.auth__meta a { font-weight: 600; color: #fff; }
+.auth__meta a:hover { text-decoration: underline; }
 
-/* The way in for a member of the public, given a quiet line of its own so
-   nobody sits at this form trying to invent an account. */
+/* The way in for a member of the public. */
 .auth__public {
     display: flex;
     align-items: flex-start;
     gap: .7rem;
-    font-size: .8rem;
+    font-size: .82rem;
     line-height: 1.55;
-    color: var(--ink-500);
+    color: rgba(255, 255, 255, .72);
 }
 
-.auth__public svg.icon { flex: 0 0 auto; margin-top: .15rem; color: var(--navy-700); }
-.auth__public strong { display: block; color: var(--navy-900); font-weight: 600; }
+.auth__public svg.icon { flex: 0 0 auto; margin-top: .15rem; color: var(--gold-300); }
+.auth__public strong { display: block; color: #fff; font-weight: 600; }
+.auth__public a { color: #fff; font-weight: 600; text-decoration: underline; }
+
+.auth__card .tiny.muted { color: rgba(255, 255, 255, .6); text-align: left; }
+
+.auth__foot {
+    position: relative;
+    padding: 1.25rem 1.5rem 1.6rem;
+    text-align: center;
+    font-size: .73rem;
+    line-height: 1.7;
+    letter-spacing: .04em;
+    color: rgba(255, 255, 255, .55);
+}
 
 /* ------------------------------------------ demonstration account helper */
 
 .demo-accounts {
     margin-top: 0;
-    border: 1px solid var(--gold-200);
-    background: var(--gold-100);
-    border-radius: var(--r-lg);
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .07);
+    border-radius: 4px;
     overflow: hidden;
+    backdrop-filter: blur(6px);
 }
 
 .demo-accounts__head {
@@ -5103,8 +5173,8 @@ a.schedule__item:hover .schedule__card {
     font-weight: 700;
     letter-spacing: .09em;
     text-transform: uppercase;
-    color: var(--gold-800);
-    border-bottom: 1px solid var(--gold-200);
+    color: var(--gold-300);
+    border-bottom: 1px solid rgba(255, 255, 255, .16);
 }
 
 .demo-accounts__head svg.icon { width: .95rem; height: .95rem; }
@@ -5114,20 +5184,21 @@ a.schedule__item:hover .schedule__card {
     align-items: center;
     gap: .6rem;
     width: 100%;
-    padding: .45rem .85rem;
+    padding: .5rem .85rem;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(201, 162, 39, .18);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
     text-align: left;
     font-size: .82rem;
-    color: var(--ink-700);
+    color: rgba(255, 255, 255, .85);
     transition: background var(--t-fast) var(--ease);
 }
 
 .demo-account:last-child { border-bottom: 0; }
-.demo-account:hover { background: rgba(255, 255, 255, .7); }
-.demo-account strong { display: block; color: var(--ink-900); font-size: .85rem; font-weight: 600; }
-.demo-account span { font-size: .76rem; color: var(--ink-500); }
+.demo-account:hover { background: rgba(255, 255, 255, .08); }
+.demo-account strong { display: block; color: #fff; font-size: .85rem; font-weight: 600; }
+.demo-account span { font-size: .76rem; color: rgba(255, 255, 255, .65); }
+.demo-account .avatar { color: var(--gold-800); font-size: .66rem; }
 
 /* The address is one long unbroken token; let it wrap rather than push the
    row -- and the card -- wider than the screen. */
@@ -5136,17 +5207,32 @@ a.schedule__item:hover .schedule__card {
 .demo-account__use {
     flex: 0 0 auto;
     margin-left: auto;
-    padding: .2rem .6rem;
-    background: var(--surface);
-    border: 1px solid var(--gold-200);
-    border-radius: var(--r-pill);
+    padding: .2rem .65rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 2px;
     font-size: .72rem;
     font-weight: 700;
-    color: var(--gold-800);
+    color: #fff;
     white-space: nowrap;
 }
 
-.demo-account:hover .demo-account__use { background: var(--gold-600); border-color: var(--gold-600); color: #241C08; }
+.demo-account:hover .demo-account__use { background: #fff; border-color: #fff; color: var(--navy-800); }
+
+/* The one-time code box, framed like the other fields. */
+.auth__card .code-input {
+    color: #fff;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .62);
+    border-radius: 2px;
+}
+
+.auth__card .code-input:focus {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, .14);
+}
+
+.auth__card .strength__bar { background: rgba(255, 255, 255, .2); }
 
 /* One-time code entry */
 .code-input {
@@ -5261,8 +5347,8 @@ a.schedule__item:hover .schedule__card {
     inset: 0;
     /* The same overlay the sign-in page lays down, so the preview is true. */
     background:
-        radial-gradient(115% 85% at 50% 8%, rgba(11, 31, 58, .52) 0%, rgba(6, 19, 35, .96) 100%),
-        linear-gradient(155deg, rgba(21, 87, 176, .60) 0%, rgba(11, 31, 58, .92) 52%, rgba(6, 19, 35, 1) 100%);
+        radial-gradient(115% 85% at 50% 8%, rgba(30, 58, 138, .52) 0%, rgba(24, 46, 110, .96) 100%),
+        linear-gradient(155deg, rgba(21, 87, 176, .60) 0%, rgba(30, 58, 138, .92) 52%, rgba(24, 46, 110, 1) 100%);
 }
 
 .login-image-preview__label {
@@ -5602,7 +5688,7 @@ a.stat:hover {
     border-color: var(--navy-700);
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(7, 23, 41, .35);
+    box-shadow: 0 1px 2px rgba(24, 46, 110, .35);
 }
 
 .sidebar__action .btn:hover { background: #1963C6; border-color: #1963C6; }
@@ -5644,7 +5730,7 @@ a.stat:hover {
     background: var(--navy-700);
     color: #fff;
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(7, 23, 41, .28);
+    box-shadow: 0 1px 2px rgba(24, 46, 110, .28);
 }
 
 .nav-item.is-active svg.icon { color: #fff; }
@@ -5754,10 +5840,10 @@ a.stat:hover {
     background: var(--navy-800);
     border-color: var(--navy-800);
     color: #fff;
-    box-shadow: 0 1px 2px rgba(11, 31, 58, .1);
+    box-shadow: 0 1px 2px rgba(30, 58, 138, .1);
 }
 
-.btn--primary:hover { background: #14335C; border-color: #14335C; }
+.btn--primary:hover { background: #19337A; border-color: #19337A; }
 
 /* Secondary: a Royal Blue ghost. */
 .btn--secondary {
@@ -6002,7 +6088,7 @@ a.stat:hover {
 .notification__icon { border-radius: var(--r); }
 
 .modal { border-radius: var(--r-xl); box-shadow: var(--shadow-lg); }
-.modal-root { background: rgba(7, 23, 41, .45); }
+.modal-root { background: rgba(24, 46, 110, .45); }
 .modal__head { padding: 1.25rem 1.4rem 1rem; }
 .modal__title { font-size: 1.12rem; font-weight: 700; letter-spacing: -.02em; color: var(--navy-900); }
 .modal__body { padding: 1.4rem; }
@@ -6225,8 +6311,8 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
     border-radius: var(--r-xl);
     padding: 3.75rem 3.25rem 4rem;
     background:
-        radial-gradient(120% 140% at 82% 4%, rgba(30, 92, 181, .40) 0%, rgba(11, 31, 58, 0) 62%),
-        linear-gradient(150deg, #12345F 0%, #0B1F3A 52%, #071729 100%);
+        radial-gradient(120% 140% at 82% 4%, rgba(30, 92, 181, .40) 0%, rgba(30, 58, 138, 0) 62%),
+        linear-gradient(150deg, #2747A3 0%, #1E3A8A 52%, #19337A 100%);
     box-shadow: var(--shadow-lg);
     color: #B8C7DD;
 }
@@ -6888,57 +6974,19 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
     /* The portico would crowd the text at this width, so it steps back. */
     .hero::after { width: 46%; opacity: .4; }
     .grid--sidebar-left { grid-template-columns: minmax(0, 1fr); }
-
-    /* The form column narrows before the scene does: the wordmark is the
-       thing worth the width. */
-    .auth { grid-template-columns: minmax(0, 1fr) clamp(320px, 38%, 400px); }
-    .auth__aside { padding: 2.75rem 2rem 2rem; }
-    .auth__panel { padding: 2.5rem 1.75rem; }
 }
 
-/* Below this the scene cannot hold a column beside it, so it becomes a band
-   across the top and the form takes the whole width under it. */
-@media (max-width: 860px) {
-    .auth {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-    }
-
-    .auth__aside {
-        min-height: 42vh;
-        padding: 3rem 1.5rem 1.6rem;
-        border-bottom: 2px solid var(--gold-600);
-    }
-
-    .auth__mark {
-        width: 64px;
-        height: 64px;
-        margin-bottom: 1.1rem;
-        font-size: 1.15rem;
-    }
-
-    .auth__mark--image { padding: 11px; }
-
-    .auth__kicker { font-size: .72rem; letter-spacing: .2em; }
-    /* Twelve extra-bold tracked capitals need a smaller floor than the
-       desktop clamp offers, or the wordmark runs past the edge at 320px. */
-    .auth__wordmark { font-size: clamp(1.45rem, 7vw, 2.7rem); }
-    .auth__tagline { margin-top: .8rem; padding-top: .8rem; font-size: .7rem; }
-    .auth__foot { padding-top: 1.5rem; font-size: .68rem; }
-
-    .auth__panel {
-        padding: 2.75rem 1.25rem 3rem;
-        box-shadow: none;
-    }
-
-    .auth__card {
-        /* The side gutter is taken out of the card's own width. A card at
-           width:100% with side margins stands wider than the screen and
-           drags the whole page sideways on a handset. */
-        width: min(360px, 100% - 2rem);
-        max-width: none;
-        margin: 0 auto;
-    }
+/* On a handset the crest stacks above the name, and the column takes the
+   full width less its gutters. */
+@media (max-width: 560px) {
+    .auth__panel { padding: 2.5rem 1rem 1.5rem; }
+    .auth__brand { flex-direction: column; gap: .8rem; margin-bottom: 2rem; text-align: center; }
+    .auth__brand-rule { display: none; }
+    .auth__brand-text { align-items: center; text-align: center; }
+    .auth__wordmark { font-size: 1.35rem; }
+    .auth__card { width: 100%; }
+    .auth__row { flex-direction: column; align-items: flex-start; }
+    .auth__card .btn--primary { width: 100%; }
 }
 
 @media (max-width: 960px) {
@@ -6974,7 +7022,7 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
         padding: .35rem .45rem calc(.35rem + env(safe-area-inset-bottom));
         background: var(--surface);
         border-top: 1px solid var(--line);
-        box-shadow: 0 -2px 12px rgba(11, 31, 58, .05);
+        box-shadow: 0 -2px 12px rgba(30, 58, 138, .05);
     }
 
     .bottomnav__item { position: relative; }
@@ -7403,14 +7451,14 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
 
     .sheet__letterhead {
         padding-bottom: 8pt;
-        border-bottom: 1.5pt solid #0B1F3A;
+        border-bottom: 1.5pt solid #1E3A8A;
         break-inside: avoid;
         break-after: avoid;
     }
 
     .sheet__letterhead::after { background: #C9A227; }
     .sheet__letterhead .brandmark {
-        background: #0B1F3A;
+        background: #1E3A8A;
         color: #fff;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -7452,7 +7500,7 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
     .pass__head {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        background: #0B1F3A !important;
+        background: #1E3A8A !important;
         color: #fff !important;
         padding: 12pt 14pt;
         break-inside: avoid;
@@ -7496,3 +7544,741 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
 }
 
 .print-only { display: none; }
+
+/* ==========================================================================
+   Public portal — refreshed presentation
+
+   The public pages now share the sign-in screen's language: a deep navy
+   masthead, the campus photograph under a navy veil, frosted panels and fine
+   white outlines on the dark, and soft lifted white sheets for the forms.
+   Nothing here changes what a page says; it is presentation only, layered
+   last so it settles the earlier rules without rewriting them.
+   ========================================================================== */
+
+.portal {
+    --veil: linear-gradient(180deg, rgba(30, 58, 138, .86) 0%, rgba(30, 58, 138, .80) 55%, rgba(24, 46, 110, .94) 100%);
+    background: #F3F6FB;
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.portal__masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    color: #fff;
+    background: rgba(30, 58, 138, .92);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+}
+
+/* The institutional gold rule, back under the masthead as a hairline. */
+.portal__masthead::after {
+    display: block;
+    height: 2px;
+    opacity: .85;
+    background: linear-gradient(90deg, rgba(201, 162, 39, 0) 0%, var(--gold-600) 22%,
+                var(--gold-300) 50%, var(--gold-600) 78%, rgba(201, 162, 39, 0) 100%);
+}
+
+.portal__masthead-inner { padding: .85rem 2rem; }
+
+.portal__identity .brandmark {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 8px 20px -10px rgba(0, 0, 0, .7);
+    color: var(--navy-800);
+}
+
+.portal__identity .brandmark img { border-radius: 50%; padding: 6px; }
+
+.portal__identity .name { color: #fff; letter-spacing: .06em; text-transform: uppercase; font-size: .98rem; }
+.portal__identity .office { color: var(--gold-300); letter-spacing: .12em; font-size: .66rem; }
+
+.portal__nav a {
+    position: relative;
+    color: rgba(255, 255, 255, .78);
+    background: transparent;
+    border-radius: 2px;
+}
+
+.portal__nav a:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+
+.portal__nav a.is-active { color: #fff; background: transparent; font-weight: 600; }
+
+/* The current page is marked with a short gold line under its name. */
+.portal__nav a.is-active::after {
+    content: "";
+    position: absolute;
+    left: .85rem;
+    right: .85rem;
+    bottom: .15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold-600);
+}
+
+/* The staff door: a white outline, as on the sign-in screen. */
+.portal__signin {
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 2px;
+    background: transparent;
+    font-size: .8rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.portal__signin:hover { color: var(--navy-800); background: #fff; border-color: #fff; }
+
+/* ------------------------------------------------------------ the footer */
+
+.portal__foot {
+    position: relative;
+    padding: 3rem 2rem 1.6rem;
+    color: rgba(255, 255, 255, .62);
+    background:
+        linear-gradient(180deg, rgba(24, 46, 110, .96), rgba(24, 46, 110, .99)),
+        var(--portal-photo, none) center / cover no-repeat,
+        #19337A;
+}
+
+.portal__foot::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(201, 162, 39, 0), var(--gold-600), rgba(201, 162, 39, 0));
+}
+
+.portal__foot-inner { max-width: 1280px; }
+.portal__foot h4 { color: var(--gold-300); letter-spacing: .14em; }
+.portal__foot a { color: #fff; }
+.portal__foot a:hover { color: var(--gold-300); }
+.portal__foot-base { max-width: 1280px; border-top-color: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .45); }
+
+/* ------------------------------------------------- shared form surfaces */
+
+.portal .card {
+    border: 1px solid rgba(30, 58, 138, .08);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 22px 44px -28px rgba(30, 58, 138, .35);
+}
+
+.portal .card__head { border-bottom-color: rgba(30, 58, 138, .07); }
+
+.portal .btn--primary {
+    background: linear-gradient(180deg, #2747A3 0%, #1E3A8A 100%);
+    border-color: #1E3A8A;
+    letter-spacing: .02em;
+    box-shadow: 0 10px 22px -14px rgba(30, 58, 138, .9);
+}
+
+.portal .btn--primary:hover {
+    background: linear-gradient(180deg, #2747A3 0%, #19337A 100%);
+    border-color: #19337A;
+}
+
+.portal .input:focus,
+.portal .select:focus,
+.portal .textarea:focus {
+    border-color: var(--navy-700);
+    box-shadow: 0 0 0 3px rgba(21, 87, 176, .14);
+}
+
+/* ======================================================== inner pages */
+
+/* The campus band every inner page opens on. The heading stands on it in
+   white and the first sheet of the page is lifted over its lower edge. */
+.portal--inner .portal__body {
+    position: relative;
+    isolation: isolate;
+}
+
+.portal--inner .portal__body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 340px;
+    z-index: -1;
+    background:
+        var(--veil),
+        var(--portal-photo, url("../img/art-campus.svg")) center 42% / cover no-repeat,
+        linear-gradient(150deg, #1A63C0 0%, #2747A3 46%, #1E3A8A 100%);
+}
+
+.portal--inner .portal-head {
+    padding: .75rem 0 1.25rem;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #fff;
+}
+
+.portal--inner .portal-head::before { display: none; }
+
+/* The diary-and-clock drawing stays in the corner of the band. */
+.portal--inner .portal-head::after { bottom: -1.2rem; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .35)); }
+
+.portal--inner .portal-head h1 {
+    margin-bottom: .55rem;
+    font-size: clamp(1.9rem, 1.3rem + 2vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+.portal--inner .portal-head .lede { color: rgba(255, 255, 255, .8); }
+
+.portal--inner .portal-head .breadcrumbs,
+.portal--inner .portal-head .breadcrumbs a { color: rgba(255, 255, 255, .7); }
+.portal--inner .portal-head .breadcrumbs a:hover { color: #fff; }
+.portal--inner .portal-head .breadcrumbs [aria-current],
+.portal--inner .portal-head .breadcrumbs li:last-child,
+.portal--inner .portal-head .breadcrumbs span:last-child { color: var(--gold-300); }
+.portal--inner .portal-head .breadcrumbs svg.icon { color: rgba(255, 255, 255, .45); }
+
+/* The step indicator on the request form. */
+.portal .stepper .step.is-current .step__marker {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    box-shadow: 0 0 0 4px rgba(201, 162, 39, .35);
+}
+
+.portal .stepper .step.is-done .step__marker {
+    background: var(--gold-600);
+    border-color: var(--gold-600);
+    color: #241C08;
+}
+
+/* ============================================================ homepage */
+
+.portal--home .portal__inner { padding-top: 0; }
+
+/* The banner runs edge to edge, like the sign-in screen. */
+.portal--home .lp-hero {
+    margin-inline: calc(50% - 50vw);
+    min-height: min(82vh, 760px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem max(2rem, calc(50vw - 640px + 2rem)) 7.5rem;
+    border-radius: 0;
+    box-shadow: none;
+    background-position: center 40%;
+}
+
+.portal--home .lp-hero__scrim {
+    background: linear-gradient(100deg, rgba(24, 46, 110, .95) 0%, rgba(30, 58, 138, .86) 42%, rgba(30, 58, 138, .62) 100%);
+}
+
+.portal--home .lp-hero--photo::after {
+    background: linear-gradient(180deg, rgba(24, 46, 110, 0) 55%, rgba(24, 46, 110, .55) 100%);
+}
+
+.portal--home .lp-hero__inner { max-width: 58rem; }
+
+.portal--home .lp-pill {
+    border-radius: 2px;
+    background: rgba(255, 255, 255, .06);
+    border-color: rgba(255, 255, 255, .4);
+    color: var(--gold-300);
+    letter-spacing: .16em;
+}
+
+.portal--home .lp-hero h1 {
+    font-size: clamp(2.2rem, 1.2rem + 3.6vw, 3.9rem);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+}
+
+.portal--home .lp-underline { color: #fff; }
+.portal--home .lp-underline::after { height: .09em; bottom: -.08em; }
+
+.portal--home .lp-hero p { font-size: 1.08rem; color: rgba(255, 255, 255, .82); max-width: 50ch; }
+
+.portal--home .lp-hero__actions .btn { min-height: 52px; padding-inline: 1.6rem; border-radius: 2px; letter-spacing: .04em; }
+
+.portal--home .lp-hero .btn--primary {
+    background: var(--gold-600);
+    border-color: var(--gold-600);
+    color: #1E1705;
+    box-shadow: 0 16px 30px -16px rgba(201, 162, 39, .9);
+}
+
+.portal--home .lp-hero .btn--primary:hover { background: var(--gold-300); border-color: var(--gold-300); }
+
+/* The second action in fine white outline, as on the sign-in screen. */
+.portal--home .lp-hero .btn--ghost-light {
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    backdrop-filter: none;
+}
+
+.portal--home .lp-hero .btn--ghost-light:hover { background: #fff; border-color: #fff; color: var(--navy-800); }
+
+.portal--home .lp-hero__chip {
+    top: auto;
+    bottom: 8.5rem;
+    right: max(2rem, calc(50vw - 640px + 2rem));
+    border-radius: 4px;
+    color: rgba(255, 255, 255, .8);
+    background: rgba(255, 255, 255, .1);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .8);
+}
+
+.portal--home .lp-hero__chip strong { color: #fff; }
+.portal--home .lp-hero__chip-icon { border-radius: 4px; background: var(--gold-600); color: #1E1705; }
+
+/* The facts, lifted across the banner's lower edge. */
+.portal--home .lp-bar {
+    margin: -5.5rem auto 0;
+    width: min(100%, 1180px);
+    padding: 1.4rem 1.75rem;
+    border: 0;
+    border-radius: 14px;
+    box-shadow: 0 30px 60px -30px rgba(24, 46, 110, .55), 0 2px 6px rgba(24, 46, 110, .06);
+}
+
+.portal--home .lp-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0 1.75rem auto;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: linear-gradient(90deg, var(--navy-800), var(--navy-700) 60%, var(--gold-600) 60%, var(--gold-300));
+}
+
+.portal--home .lp-bar__label { color: var(--gold-700); letter-spacing: .14em; }
+.portal--home .lp-bar__value { font-size: 1.02rem; font-weight: 700; }
+.portal--home .lp-bar__cta { border-radius: 2px; min-height: 46px; }
+
+/* Assurances: white sheets with a navy medallion and a gold edge on hover. */
+.portal--home .lp-assure__card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(30, 58, 138, .07);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 16px 36px -26px rgba(30, 58, 138, .4);
+    transition: transform var(--t-base) var(--ease), box-shadow var(--t-base) var(--ease);
+}
+
+.portal--home .lp-assure__card::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--gold-600), var(--gold-300));
+    transition: transform var(--t-slow) var(--ease);
+}
+
+.portal--home .lp-assure__card:hover { transform: translateY(-4px); box-shadow: 0 26px 48px -28px rgba(30, 58, 138, .55); }
+.portal--home .lp-assure__card:hover::after { transform: scaleX(1); }
+
+.portal--home .lp-assure__icon,
+.portal--home .lp-step__icon {
+    color: #fff;
+    background: linear-gradient(150deg, #1A63C0 0%, #1E3A8A 100%);
+    box-shadow: 0 12px 22px -12px rgba(30, 58, 138, .9), inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+.portal--home .lp-assure__icon { border-radius: 12px; }
+
+/* The office and its matters, beside the photograph. */
+.portal--home .lp-eyebrow { color: var(--gold-700); letter-spacing: .18em; }
+
+.portal--home .lp-split h2,
+.portal--home .lp-heading {
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: var(--navy-900);
+}
+
+.portal--home .lp-split__figure {
+    border-radius: 18px;
+    box-shadow: 0 40px 70px -40px rgba(24, 46, 110, .7);
+}
+
+/* The four steps. */
+.portal--home .lp-step {
+    border: 1px solid rgba(30, 58, 138, .07);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 16px 36px -26px rgba(30, 58, 138, .4);
+    transition: transform var(--t-base) var(--ease);
+}
+
+.portal--home .lp-step:hover { transform: translateY(-4px); }
+.portal--home .lp-step__no { color: var(--gold-700); letter-spacing: .14em; }
+
+/* The closing invitation, full-bleed over the photograph like the banner. */
+.portal--home .lp-cta {
+    margin-inline: calc(50% - 50vw);
+    margin-bottom: -4rem;
+    padding: 4.5rem max(2rem, calc(50vw - 640px + 2rem));
+    border-radius: 0;
+}
+
+.portal--home .lp-cta__scrim { background: var(--veil); }
+.portal--home .lp-cta:not(.lp-cta--photo) .lp-cta__scrim { background: linear-gradient(115deg, #1E3A8A 0%, #2747A3 100%); }
+
+.portal--home .lp-cta h2 { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.3rem); font-weight: 800; }
+.portal--home .lp-cta p { color: rgba(255, 255, 255, .8); }
+
+.portal--home .lp-cta__mark {
+    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .55);
+    color: var(--gold-300);
+}
+
+.portal--home .lp-cta .btn {
+    min-height: 50px;
+    border-radius: 2px;
+    color: #fff;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, .9);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.portal--home .lp-cta .btn:hover { color: var(--navy-800); background: #fff; border-color: #fff; }
+
+/* ------------------------------------------------- smaller screens */
+
+@media (max-width: 900px) {
+    .portal--inner .portal__body::before { height: 300px; }
+    .portal--home .lp-hero { min-height: 0; padding: 4rem 1.5rem 7rem; }
+    .portal--home .lp-bar { margin-top: -4.5rem; }
+}
+
+@media (max-width: 780px) {
+    .portal__masthead-inner { padding: .7rem 1rem; }
+    .portal--home .lp-hero { padding: 3rem 1.25rem 6.5rem; }
+    .portal--home .lp-hero h1 { font-size: clamp(1.75rem, 8vw, 2.4rem); }
+    .portal--home .lp-bar { margin: -4.25rem .25rem 0; width: auto; padding: 1.2rem 1.1rem; }
+    .portal--home .lp-bar::before { inset: 0 1.1rem auto; }
+    .portal--home .lp-cta { padding: 3rem 1.25rem; margin-bottom: -3rem; }
+    .portal--home .lp-cta .btn { width: 100%; justify-content: center; }
+    .portal--inner .portal-head h1 { font-size: 1.85rem; }
+    .portal__foot { padding: 2.25rem 1.25rem 1.4rem; }
+}
+
+/* A page whose own heading row stands on the band (the tracking page). */
+.portal--inner .portal-title { color: #fff; padding: .5rem 0 .75rem; }
+.portal--inner .portal-title h1 {
+    margin: .2rem 0 .35rem;
+    font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.015em;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+}
+.portal--inner .portal-title .lede { color: rgba(255, 255, 255, .8); }
+.portal--inner .portal-title .breadcrumbs,
+.portal--inner .portal-title .breadcrumbs a { color: rgba(255, 255, 255, .7); }
+.portal--inner .portal-title .breadcrumbs a:hover { color: #fff; }
+.portal--inner .portal-title .breadcrumbs li:last-child,
+.portal--inner .portal-title .breadcrumbs span:last-child { color: var(--gold-300); }
+.portal--inner .portal-title .btn--secondary {
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 2px;
+}
+.portal--inner .portal-title .btn--secondary:hover { color: var(--navy-800); background: #fff; border-color: #fff; }
+/* ==========================================================================
+   Homepage — framed hero
+
+   A light, open front door: a white masthead, the campus photograph in a
+   rounded frame under only a soft veil, the invitation centred on it, and two
+   white strips laid across the frame's lower edge — the facts with the
+   primary action, then the four things to know before requesting.
+   ========================================================================== */
+
+/* ------------------------------------------------------ the framed hero */
+
+.portal--home .portal__body { background: #fff; }
+.portal--home .portal__inner { padding-top: .25rem; }
+
+.portal--home .lp-hero {
+    margin-inline: 0;
+    min-height: min(78vh, 700px);
+    padding: 5.5rem 2rem 13.5rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 32px;
+    box-shadow: none;
+    background-position: center 38%;
+}
+
+/* A soft veil: deeper behind the words, light enough to keep the picture. */
+.portal--home .lp-hero__scrim {
+    background:
+        radial-gradient(55% 50% at 50% 42%, rgba(24, 46, 110, .55) 0%, rgba(24, 46, 110, .18) 100%),
+        linear-gradient(180deg, rgba(24, 46, 110, .25) 0%, rgba(24, 46, 110, .05) 40%, rgba(24, 46, 110, .45) 100%);
+}
+
+.portal--home .lp-hero--photo::after { background: none; }
+
+.portal--home .lp-hero__inner {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.portal--home .lp-pill {
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, .12);
+    border-color: rgba(255, 255, 255, .45);
+    letter-spacing: .14em;
+}
+
+.portal--home .lp-hero h1 {
+    margin-bottom: 1.1rem;
+    font-size: clamp(2.3rem, 1.3rem + 3.4vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -.03em;
+    text-shadow: 0 6px 30px rgba(0, 0, 0, .35);
+}
+
+.portal--home .lp-underline::after { display: none; }
+
+.portal--home .lp-hero p {
+    margin: 0 auto 2rem;
+    max-width: 52ch;
+    color: rgba(255, 255, 255, .92);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+}
+
+.portal--home .lp-hero__actions { justify-content: center; gap: .8rem; }
+
+/* Both actions are pills: white for the first, white outline for the second. */
+.portal--home .lp-hero__actions .btn {
+    min-height: 50px;
+    padding-inline: 1.7rem;
+    border-radius: 999px;
+    letter-spacing: .01em;
+}
+
+.portal--home .lp-hero .btn--primary {
+    color: var(--navy-900);
+    background: #fff;
+    border-color: #fff;
+    box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .6);
+}
+
+.portal--home .lp-hero .btn--primary:hover { background: var(--gold-300); border-color: var(--gold-300); color: #1E1705; }
+
+.portal--home .lp-hero .btn--ghost-light {
+    color: #fff;
+    background: rgba(255, 255, 255, .08);
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    backdrop-filter: blur(4px);
+}
+
+.portal--home .lp-hero .btn--ghost-light:hover { background: #fff; color: var(--navy-900); }
+
+/* The earliest date is carried by the strip below, so the floating chip
+   steps aside to leave the centre of the frame clear. */
+.portal--home .lp-hero__chip { display: none; }
+
+/* --------------------------------------- strip one: the facts and the action */
+
+.portal--home .lp-bar {
+    margin: -11.25rem auto 0;
+    width: calc(100% - 7rem);
+    max-width: 1120px;
+    padding: .9rem .9rem .9rem 1.6rem;
+    gap: 1rem;
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 24px 50px -28px rgba(24, 46, 110, .55);
+}
+
+.portal--home .lp-bar::before { display: none; }
+
+.portal--home .lp-bar__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: .65rem;
+    align-items: center;
+}
+
+.portal--home .lp-bar__icon {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    color: var(--navy-800);
+}
+
+.portal--home .lp-bar__icon svg.icon { width: 1.15rem; height: 1.15rem; }
+
+.portal--home .lp-bar__label { color: var(--ink-500); letter-spacing: .1em; font-size: .64rem; }
+.portal--home .lp-bar__value { font-size: .92rem; font-weight: 700; color: var(--navy-900); }
+.portal--home .lp-bar__value.is-open { color: var(--ok); }
+.portal--home .lp-bar__value.is-closed { color: var(--danger); }
+
+@media (min-width: 901px) {
+    .portal--home .lp-bar { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)) auto; }
+    .portal--home .lp-bar__value { white-space: nowrap; }
+}
+
+.portal--home .lp-bar__cta {
+    min-height: 52px;
+    padding-inline: 2rem;
+    border-radius: 999px;
+    background: var(--navy-900);
+    border-color: var(--navy-900);
+    box-shadow: none;
+}
+
+/* -------------------------------- strip two: the four things to know */
+
+.portal--home .lp-assure {
+    position: relative;
+    z-index: 2;
+    margin: calc(-3.5rem + .9rem) auto 0;
+    width: calc(100% - 7rem);
+    max-width: 1120px;
+    gap: 0;
+    padding: .5rem;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 24px 50px -28px rgba(24, 46, 110, .45), 0 0 0 1px rgba(30, 58, 138, .05);
+}
+
+.portal--home .lp-assure__card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: .85rem;
+    align-items: center;
+    padding: 1rem 1.1rem;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.portal--home .lp-assure__card + .lp-assure__card { box-shadow: inset 1px 0 0 rgba(30, 58, 138, .08); }
+
+.portal--home .lp-assure__card:hover {
+    transform: none;
+    background: var(--surface-2);
+    box-shadow: none;
+}
+
+.portal--home .lp-assure__card::after { display: none; }
+
+.portal--home .lp-assure__icon {
+    grid-row: span 2;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+    border-radius: 50%;
+    color: #fff;
+    background: var(--navy-900);
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, .08);
+}
+
+.portal--home .lp-assure__icon svg.icon { width: 1.15rem; height: 1.15rem; }
+
+.portal--home .lp-assure__card strong { margin: 0 0 .1rem; font-size: .88rem; line-height: 1.3; }
+.portal--home .lp-assure__card span:not(.lp-assure__icon) { font-size: .78rem; line-height: 1.45; }
+
+/* ------------------------------------------------- smaller screens */
+
+@media (max-width: 1080px) {
+    .portal--home .lp-bar,
+    .portal--home .lp-assure { width: calc(100% - 3rem); }
+    .portal--home .lp-assure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .portal--home .lp-assure__card:nth-child(3) { box-shadow: none; }
+}
+
+@media (max-width: 900px) {
+    .portal--home .lp-hero { min-height: 0; padding: 4.5rem 1.5rem 15rem; border-radius: 24px; }
+    .portal--home .lp-bar { margin-top: -13rem; padding: 1.1rem; }
+    .portal--home .lp-bar__cta { width: 100%; }
+}
+
+@media (max-width: 780px) {
+    .portal--home .portal__inner { padding-left: .75rem; padding-right: .75rem; }
+    .portal--home .lp-hero { padding: 3.25rem 1.25rem 17rem; border-radius: 20px; }
+    .portal--home .lp-hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.5rem); }
+    .portal--home .lp-bar { margin-top: -15.5rem; width: calc(100% - 1.5rem); }
+    .portal--home .lp-assure { width: calc(100% - 1.5rem); margin-top: calc(-2.5rem + .75rem); grid-template-columns: minmax(0, 1fr); }
+    .portal--home .lp-assure__card + .lp-assure__card { box-shadow: inset 0 1px 0 rgba(30, 58, 138, .08); }
+    .portal--home .lp-assure__card:nth-child(3) { box-shadow: inset 0 1px 0 rgba(30, 58, 138, .08); }
+}
+
+/* Homepage hero: full width, with a fixed overlay so the words always read. */
+.portal--home .portal__inner { padding-top: 0; }
+
+.portal--home .lp-hero {
+    margin-inline: calc(50% - 50vw);
+    border-radius: 0;
+    padding-inline: max(1.5rem, calc(50vw - 640px + 2rem));
+}
+
+/* The overlay is laid down regardless of the strength set in Settings:
+   an even navy tint, deepened behind the words and at the foot. */
+.portal--home .lp-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(60% 55% at 50% 45%, rgba(24, 46, 110, .45) 0%, rgba(24, 46, 110, 0) 100%),
+        linear-gradient(180deg, rgba(24, 46, 110, .62) 0%, rgba(24, 46, 110, .55) 45%, rgba(24, 46, 110, .78) 100%);
+    pointer-events: none;
+}
+
+.portal--home .lp-hero h1 { text-shadow: 0 4px 24px rgba(0, 0, 0, .45); }
+.portal--home .lp-hero p { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+
+@media (max-width: 900px) {
+    .portal--home .lp-hero { border-radius: 0; padding-inline: 1.25rem; }
+}
+
+/* Homepage headline: a little lighter and smaller. */
+.portal--home .lp-hero h1 {
+    font-size: clamp(2rem, 1.15rem + 2.7vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.12;
+}
+
+@media (max-width: 780px) {
+    .portal--home .lp-hero h1 { font-size: clamp(1.65rem, 7.4vw, 2.15rem); }
+}
+
+/* Portal header in royal blue (#1E3A8A) rather than navy. */
+.portal__masthead {
+    background: rgba(30, 58, 138, .97);
+    border-bottom-color: rgba(255, 255, 255, .14);
+}
+
+.portal__nav a { color: rgba(255, 255, 255, .88); }
+.portal__nav a:hover { background: rgba(255, 255, 255, .14); }
+.portal__signin { border-color: rgba(255, 255, 255, .8); }
+.portal__signin:hover { color: #1E3A8A; }

@@ -187,6 +187,8 @@ final class InstallController extends Controller
             }
         }
 
+        \App\Core\Kernel::writeInstallLock();
+
         AuditService::system(
             'install',
             'Administration',

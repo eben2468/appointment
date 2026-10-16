@@ -111,9 +111,16 @@ final class AttachmentController extends Controller
         $clean = str_replace(['..', "\0"], '', str_replace(chr(92), '/', $path));
         $full  = Path::storage('public/' . ltrim($clean, '/'));
 
-        if (!is_file($full)) {
+        // Belt and braces: the resolved file must sit inside storage/public.
+        $root = realpath(Path::storage('public'));
+        $real = realpath($full);
+
+        if ($root === false || $real === false || !is_file($real)
+            || !str_starts_with($real, $root . DIRECTORY_SEPARATOR)) {
             $this->notFound('That file could not be found.');
         }
+
+        $full = $real;
 
         $allowed = ['png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg',
                     'gif' => 'image/gif', 'svg' => 'image/svg+xml', 'webp' => 'image/webp'];
@@ -126,6 +133,8 @@ final class AttachmentController extends Controller
 
         header('Cache-Control: public, max-age=86400');
         header('X-Content-Type-Options: nosniff');
+        // An SVG opened directly must never run script, even if one slipped past the upload filter.
+        header("Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox");
 
         Response::stream($full, basename($full), $allowed[$extension], true);
     }

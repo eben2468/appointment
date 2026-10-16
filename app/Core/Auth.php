@@ -239,7 +239,7 @@ final class Auth
         setcookie(self::REMEMBER_COOKIE, $selector . ':' . $validator, [
             'expires'  => time() + 2592000,
             'path'     => Url::basePath() ?: '/',
-            'secure'   => Env::bool('SESSION_SECURE', false),
+            'secure'   => Url::secureCookies(),
             'httponly' => true,
             'samesite' => (string) Env::get('COOKIE_SAMESITE', 'Lax'),
         ]);

@@ -10,13 +10,19 @@ use App\Support\Ui;
 <form method="post" action="<?= Ui::e(Url::to('/forgot-password')) ?>" data-loading>
     <?= Csrf::field() ?>
 
-    <?= Ui::field('email', 'Email address', 'email', [
-        'required'     => true,
-        'value'        => $old['email'] ?? '',
-        'errors'       => $errors ?? [],
-        'placeholder'  => 'name@vvu.edu.gh',
-        'autocomplete' => 'username',
-    ]) ?>
+    <div class="field<?= isset($errors['email']) ? ' is-invalid' : '' ?>">
+        <label class="sr-only" for="f-email">Email address</label>
+        <div class="input-group auth-box">
+            <span class="auth-box__icon" aria-hidden="true"><?= Ui::icon('mail') ?></span>
+            <input class="input" type="email" id="f-email" name="email"
+                   value="<?= Ui::e($old['email'] ?? '') ?>"
+                   required autocomplete="username" autofocus
+                   placeholder="name@vvu.edu.gh">
+        </div>
+        <?php if (isset($errors['email'])): ?>
+            <div class="field__error"><?= Ui::icon('alert-circle') ?><span><?= Ui::e($errors['email']) ?></span></div>
+        <?php endif; ?>
+    </div>
 
     <button type="submit" class="btn btn--primary btn--lg btn--block">
         <?= Ui::icon('mail') ?><span>Send the reset link</span>

@@ -60,10 +60,24 @@ final class Url
             return $configured . $suffix;
         }
 
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+        $scheme = self::isHttps() ? 'https' : 'http';
         $host   = $_SERVER['HTTP_HOST'] ?? 'localhost';
 
         return $scheme . '://' . $host . self::to($path, $query);
+    }
+
+    /** Is this request served over HTTPS (directly or behind a TLS proxy)? */
+    public static function isHttps(): bool
+    {
+        return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (int) ($_SERVER['SERVER_PORT'] ?? 0) === 443
+            || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    }
+
+    /** Cookies carry the Secure flag when configured, or whenever HTTPS is in use. */
+    public static function secureCookies(): bool
+    {
+        return Env::bool('SESSION_SECURE', false) || self::isHttps();
     }
 
     /**

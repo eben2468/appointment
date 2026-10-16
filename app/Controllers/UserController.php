@@ -212,7 +212,9 @@ final class UserController extends Controller
             $this->notFound('That user could not be found.');
         }
 
-        if (!$this->mayManage($user)) {
+        // The super administrator may reset anyone's password, including other
+        // administrators; everyone else only for users below their own level.
+        if (!Auth::isAdmin() && !$this->mayManage($user)) {
             $this->forbidden('You cannot reset the password of a user at or above your own level.');
         }
 

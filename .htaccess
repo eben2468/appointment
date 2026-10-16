@@ -2,11 +2,27 @@
 # VVU EAMS — Apache configuration
 # ---------------------------------------------------------------------------
 
-Options -Indexes
+Options -Indexes -MultiViews
 DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Force HTTPS on the public internet. Local and private-network addresses
+    # (localhost, 127.x, 10.x, 172.16-31.x, 192.168.x) are left alone so
+    # development and intranet testing keep working before a certificate exists.
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|\[::1\]) [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Never serve source code, configuration, VCS metadata or data files
+    # directly, whether or not a deeper .htaccess exists for them.
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteRule ^(app|bin|database|docs|routes|stitch_vvu_executive_chancellor_portal)(/|$) - [F,L,NC]
+    RewriteRule ^storage/(?!public/) - [F,L,NC]
+    RewriteRule \.(sql|log|md|txt|lock|ini|sh|bak|old|orig|swp|env|example|json|ya?ml|dist|zip|gz|tar)$ - [F,L,NC]
+    RewriteRule ^(?!index\.php$).*\.(php[0-9]?|phtml|phar|phps|inc)$ - [F,L,NC]
 
     # Serve existing files/directories in assets & storage/public directly
     RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -19,8 +35,8 @@ DirectoryIndex index.php
     RewriteRule ^ index.php [QSA,L]
 </IfModule>
 
-# Block direct access to application internals
-<FilesMatch "^(\.env|\.env\.example|composer\.json|composer\.lock|README\.md|.*\.md)$">
+# Block direct access to application internals (fallback if mod_rewrite is off)
+<FilesMatch "(^\..*|\.(env|example|md|sql|log|lock|txt|json|ya?ml|bak|ini|sh)$)">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
@@ -37,8 +53,15 @@ DirectoryIndex index.php
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always set X-XSS-Protection "0"
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(self)"
-    # Enable once HTTPS is in place:
-    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    # Baseline CSP: no plugins, no <base> hijacking, no framing by other sites,
+    # forms may only post back to this site. A stricter policy set by PHP
+    # (e.g. for downloads) takes precedence.
+    Header setifempty Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"
+    # HSTS only when the request actually arrived over HTTPS.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
 </IfModule>
 
 # Compression
@@ -56,6 +79,13 @@ DirectoryIndex index.php
     ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
-php_flag display_errors off
-php_value upload_max_filesize 10M
-php_value post_max_size 12M
+# PHP settings. Wrapped so hosts running PHP-FPM/CGI (where php_value in
+# .htaccess causes a 500 error) skip them; set these in php.ini / .user.ini there.
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag display_startup_errors off
+    php_flag session.use_strict_mode on
+    php_flag session.cookie_httponly on
+    php_value upload_max_filesize 10M
+    php_value post_max_size 12M
+</IfModule>

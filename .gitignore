@@ -1,0 +1,21 @@
+# Secrets — never commit. Copy .env.example to .env on each server.
+.env
+.env.*
+!.env.example
+
+# Runtime data: sessions, logs, backups (full database dumps), user uploads
+storage/sessions/*
+storage/logs/*
+storage/backups/*
+storage/cache/*
+storage/uploads/*
+storage/public/qr/*
+storage/installed.lock
+!storage/**/.htaccess
+!storage/**/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

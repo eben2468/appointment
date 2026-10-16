@@ -7,6 +7,7 @@ use App\Core\Auth;
 use App\Core\Controller;
 use App\Core\Csrf;
 use App\Core\Database;
+use App\Core\Env;
 use App\Core\Response;
 use App\Core\Session;
 use App\Core\Settings;
@@ -250,6 +251,11 @@ final class AuthController extends Controller
      */
     private function demoAccounts(): array
     {
+        // Never advertise credentials on a live server, whatever the flags say.
+        if (!in_array(strtolower((string) Env::get('APP_ENV', 'production')), ['local', 'development'], true)) {
+            return [];
+        }
+
         try {
             $rows = Database::all(
                 'SELECT u.first_name, u.last_name, u.email, r.name AS role_name, r.level
