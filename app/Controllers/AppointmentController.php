@@ -122,6 +122,9 @@ final class AppointmentController extends Controller
             ? VisitorService::briefing((int) $appointment['visitor_id'], $id)
             : null;
 
+        $visitorMessages = \App\Services\VisitorMessageService::forAppointment($id);
+        $unreadMessages  = count(array_filter($visitorMessages, static fn (array $m): bool => $m['sender'] === 'visitor' && (int) $m['is_read'] === 0));
+
         $this->view('appointments/show', [
             'title'        => 'Appointment ' . $appointment['reference'],
             'appointment'  => $appointment,
@@ -135,7 +138,14 @@ final class AppointmentController extends Controller
             'qrSvg'        => $this->qrSvg($appointment),
             'trackingUrl'  => NotificationService::trackingUrl($appointment),
             'mobileActions'=> $this->detailMobileActions($appointment),
+            'visitorMessages' => $visitorMessages,
+            'unreadMessages'  => $unreadMessages,
         ]);
+
+        // Opening the record counts as reading what the visitor wrote.
+        if ($unreadMessages > 0) {
+            \App\Services\VisitorMessageService::markRead($id);
+        }
     }
 
     public function restricted(int $id): void

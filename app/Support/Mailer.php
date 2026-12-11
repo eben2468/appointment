@@ -136,7 +136,7 @@ final class Mailer
                         $subject,
                         $html,
                         $text,
-                        ['Reply-To' => (string) Env::get('MAIL_REPLY_TO', $from['email'])],
+                        ['Reply-To' => self::replyTo($from['email'])],
                         $inline
                     );
                     break;
@@ -145,7 +145,7 @@ final class Mailer
                     $boundary = 'vvu-' . bin2hex(random_bytes(10));
                     $headers  = implode("\r\n", [
                         'From: ' . Smtp::encodeHeader($from['name']) . ' <' . $from['email'] . '>',
-                        'Reply-To: ' . (string) Env::get('MAIL_REPLY_TO', $from['email']),
+                        'Reply-To: ' . self::replyTo($from['email']),
                         'MIME-Version: 1.0',
                         'Content-Type: multipart/alternative; boundary="' . $boundary . '"',
                     ]);
@@ -290,6 +290,51 @@ final class Mailer
      * The branded email shell. Table-based and inline-styled, because that is
      * what mail clients reliably render.
      */
+    /**
+     * Where replies to our email should go.
+     *
+     * MAIL_REPLY_TO (one address or several, comma-separated) plus every active
+     * secretary and administrator, so a visitor answering an email reaches the
+     * whole office rather than whichever single mailbox sends the mail.
+     * Set MAIL_REPLY_OFFICE=false in .env to use MAIL_REPLY_TO alone.
+     */
+    public static function replyTo(string $fallback): string
+    {
+        static $cached = null;
+
+        if ($cached !== null) {
+            return $cached;
+        }
+
+        $addresses = [];
+
+        foreach (explode(',', (string) Env::get('MAIL_REPLY_TO', $fallback)) as $address) {
+            $address = strtolower(trim($address));
+            if (filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                $addresses[$address] = true;
+            }
+        }
+
+        if (Env::bool('MAIL_REPLY_OFFICE', true)) {
+            try {
+                foreach (\App\Services\VisitorMessageService::officeRecipients() as $person) {
+                    $address = strtolower(trim((string) $person['email']));
+                    if (filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                        $addresses[$address] = true;
+                    }
+                }
+            } catch (\Throwable) {
+                // The database being unavailable must never stop an email.
+            }
+        }
+
+        if ($addresses === []) {
+            $addresses[strtolower($fallback)] = true;
+        }
+
+        return $cached = implode(', ', array_keys($addresses));
+    }
+
     public static function wrap(string $title, string $inner): string
     {
         $university = Str::e(Settings::universityName());

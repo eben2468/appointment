@@ -24,6 +24,13 @@ try {
 $pending   = (int) ($counts['pending'] ?? 0) + (int) ($counts['info_requested'] ?? 0);
 $followups = (int) ($counts['followups_due'] ?? 0);
 $today     = (int) ($counts['today'] ?? 0);
+$messages  = 0;
+
+try {
+    $messages = \App\Services\VisitorMessageService::unreadCount();
+} catch (\Throwable) {
+    $messages = 0;
+}
 
 /** @var array<int, array{label:string, items:array}> $groups */
 $groups = [];
@@ -53,6 +60,7 @@ if (Auth::isVc()) {
     $groups[] = ['label' => 'Daily work', 'items' => [
         ['Dashboard', '/dashboard', 'dashboard', null, 'dashboard.view'],
         ['Requests', '/requests', 'inbox', $pending > 0 ? $pending : null, 'appointments.view'],
+        ['Visitor messages', '/messages', 'mail', $messages > 0 ? $messages : null, 'appointments.view'],
         ['Appointments', '/appointments', 'clipboard', null, 'appointments.view'],
         ['Calendar', '/calendar', 'calendar', null, 'calendar.view'],
         ['Check-in desk', '/checkin', 'scan', null, 'appointments.checkin'],
@@ -145,7 +153,7 @@ if (Auth::isOffice() || Auth::can('appointments.create')) {
                         <?= Ui::icon($iconName) ?>
                         <span><?= Ui::e($label) ?></span>
                         <?php if ($count !== null): ?>
-                            <span class="nav-item__count<?= $count > 0 && in_array($label, ['Requests', 'Requests to approve', 'Follow-ups'], true) ? ' nav-item__count--alert' : '' ?>">
+                            <span class="nav-item__count<?= $count > 0 && in_array($label, ['Requests', 'Requests to approve', 'Follow-ups', 'Visitor messages'], true) ? ' nav-item__count--alert' : '' ?>">
                                 <?= (int) $count ?>
                             </span>
                         <?php endif; ?>

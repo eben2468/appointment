@@ -15,6 +15,7 @@ use App\Services\AppointmentService;
 use App\Services\AuditService;
 use App\Services\AvailabilityService;
 use App\Services\NotificationService;
+use App\Services\VisitorMessageService;
 use App\Services\VisitorService;
 use App\Services\WaitingListService;
 use App\Support\Mailer;
@@ -382,6 +383,12 @@ final class PortalController extends Controller
             'cancelDeadlineHours'  => $cancelDeadlineHours,
             'rescheduleNoticeHours'=> $rescheduleNoticeHours,
             'hoursAway'            => $hoursAway,
+            'messages'             => VisitorMessageService::forAppointment((int) $appointment['id']),
+            'canMessage'           => VisitorMessageService::available()
+                && !in_array($appointment['status'], ['cancelled', 'completed', 'no_show'], true),
+            'awaitingAnswer'       => $appointment['status'] === 'rescheduled'
+                && $appointment['original_date'] !== null
+                && !VisitorMessageService::hasAcceptedCurrentTime($appointment),
             'qrSvg'                => in_array($appointment['status'], ['confirmed', 'rescheduled', 'checked_in'], true)
                 ? $this->qrSvg($appointment)
                 : null,
@@ -512,6 +519,62 @@ final class PortalController extends Controller
         );
     }
 
+    /**
+     * A message from the visitor to the office — including a one-click
+     * "yes, the suggested time suits me" — kept on the appointment and copied
+     * to every secretary and administrator.
+     */
+    public function message(string $token): void
+    {
+        $appointment = AppointmentService::findByToken($token);
+
+        if ($appointment === null) {
+            $this->notFound('That appointment link is not valid.');
+        }
+
+        if (!VisitorMessageService::available()
+            || in_array($appointment['status'], ['cancelled', 'completed', 'no_show'], true)) {
+            $this->redirect('/appointment/track/' . $token, null, 'Messages can no longer be sent for this appointment. Please telephone the office.');
+
+            return;
+        }
+
+        $data = $this->validate([
+            'kind'    => 'required|in:message,accepted,declined',
+            'message' => 'nullable|string|max:2000',
+        ], [
+            'message' => 'Your message',
+        ]);
+
+        $kind = (string) $data['kind'];
+        $body = trim((string) ($data['message'] ?? ''));
+        $when = Dates::humanDate((string) $appointment['appointment_date']) . ' at '
+            . Dates::humanTime((string) $appointment['start_time']);
+
+        if ($kind === 'accepted') {
+            $body = 'I accept the suggested time of ' . $when . '.' . ($body !== '' ? "\n\n" . $body : '');
+        } elseif ($kind === 'declined') {
+            if (mb_strlen($body) < 5) {
+                $this->redirect('/appointment/track/' . $token, null, 'Please tell the office briefly why the suggested time does not suit you, or suggest another.');
+
+                return;
+            }
+            $body = 'The suggested time of ' . $when . " does not suit me.\n\n" . $body;
+        } elseif (mb_strlen($body) < 2) {
+            $this->redirect('/appointment/track/' . $token, null, 'Please write a message before sending.');
+
+            return;
+        }
+
+        VisitorMessageService::fromVisitor($appointment, $kind, $body, $this->request->ip());
+
+        $this->redirect(
+            '/appointment/track/' . $token . '#messages',
+            $kind === 'accepted'
+                ? 'Thank you — the office has been told that the new time suits you.'
+                : 'Your message has been sent to the office. Any reply will appear on this page and by email.'
+        );
+    }
     // ---------------------------------------------------------- waiting list
 
     public function joinWaitingList(): void

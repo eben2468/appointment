@@ -12,6 +12,8 @@
  * @var array       $auditTrail
  * @var string|null $qrSvg
  * @var string      $trackingUrl
+ * @var array       $visitorMessages
+ * @var int         $unreadMessages
  */
 
 use App\Core\Auth;
@@ -347,6 +349,70 @@ $api       = '/api/appointments/' . $id;
                     <?php endif; ?>
                 </div>
             </section>
+
+            <!-- Visitor messages -->
+            <?php if (\App\Services\VisitorMessageService::available()): ?>
+            <section class="card" id="messages">
+                <div class="card__head">
+                    <div>
+                        <h2>Messages with the visitor</h2>
+                        <div class="card__head-note">
+                            What the visitor writes from their tracking page, and your replies. Replies are emailed to the visitor and shown on their page.
+                        </div>
+                    </div>
+                    <?php if ($unreadMessages > 0): ?>
+                        <?= Ui::badge($unreadMessages . ' new', 'warn') ?>
+                    <?php endif; ?>
+                </div>
+
+                <div class="card__body stack">
+                    <?php if ($visitorMessages === []): ?>
+                        <?= Ui::empty('No messages yet',
+                            'When the visitor writes from their tracking page — for example to accept a suggested time — it appears here.',
+                            'mail', '', true) ?>
+                    <?php else: ?>
+                        <div class="msg-thread">
+                            <?php foreach ($visitorMessages as $msg): ?>
+                                <div class="msg msg--<?= $msg['sender'] === 'office' ? 'office' : 'visitor' ?><?= $msg['sender'] === 'visitor' && (int) $msg['is_read'] === 0 ? ' is-new' : '' ?>">
+                                    <div class="msg__meta">
+                                        <strong><?= Ui::e((string) $msg['author_name']) ?></strong>
+                                        <?= Ui::badge($msg['sender'] === 'office' ? 'Office' : 'Visitor', $msg['sender'] === 'office' ? 'ghost' : 'info') ?>
+                                        <?php if ($msg['kind'] === 'accepted'): ?>
+                                            <?= Ui::badge('Accepted the time', 'ok') ?>
+                                        <?php elseif ($msg['kind'] === 'declined'): ?>
+                                            <?= Ui::badge('Time does not suit', 'warn') ?>
+                                        <?php endif; ?>
+                                        <?php if ($msg['sender'] === 'visitor' && (int) $msg['is_read'] === 0): ?>
+                                            <?= Ui::badge('New', 'danger') ?>
+                                        <?php endif; ?>
+                                        <span class="dot-sep">·</span>
+                                        <?= Ui::e(Dates::humanStamp((string) $msg['created_at'])) ?>
+                                    </div>
+                                    <div class="msg__body"><?= nl2br(Ui::e((string) $msg['body'])) ?></div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if (Auth::can('appointments.view')): ?>
+                        <form method="post" action="<?= Ui::e(Url::to('/appointments/' . $id . '/messages')) ?>" class="no-print" data-loading>
+                            <?= \App\Core\Csrf::field() ?>
+                            <?= Ui::field('message', 'Reply to the visitor', 'textarea', [
+                                'required'  => true,
+                                'rows'      => 3,
+                                'maxlength' => 3000,
+                                'hint'      => empty($appointment['visitor_email'])
+                                    ? 'There is no email address on file, so the reply will only appear on their tracking page.'
+                                    : 'Sent to ' . $appointment['visitor_email'] . ' and shown on their tracking page.',
+                            ]) ?>
+                            <button type="submit" class="btn btn--primary">
+                                <?= Ui::icon('send') ?><span>Send reply</span>
+                            </button>
+                        </form>
+                    <?php endif; ?>
+                </div>
+            </section>
+            <?php endif; ?>
 
             <!-- Notes -->
             <section class="card">

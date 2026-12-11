@@ -30,6 +30,7 @@ use App\Controllers\InstallController;
 use App\Controllers\MyAppointmentController;
 use App\Controllers\NotificationController;
 use App\Controllers\PortalController;
+use App\Controllers\VisitorMessageController;
 use App\Controllers\ProfileController;
 use App\Controllers\RecurringController;
 use App\Controllers\ReportController;
@@ -66,6 +67,7 @@ $router->post('/appointment/status', [PortalController::class, 'statusLookup'], 
 $router->get('/appointment/track/{token}', [PortalController::class, 'track']);
 $router->post('/appointment/track/{token}/cancel', [PortalController::class, 'cancel'], ['throttle:10,600']);
 $router->post('/appointment/track/{token}/reschedule', [PortalController::class, 'requestReschedule'], ['throttle:10,600']);
+$router->post('/appointment/track/{token}/message', [PortalController::class, 'message'], ['throttle:12,600']);
 $router->post('/appointment/waiting-list', [PortalController::class, 'joinWaitingList'], ['throttle:8,900']);
 $router->get('/appointment/qr/{token}', [PortalController::class, 'qr']);
 $router->get('/appointment/print/{token}', [PortalController::class, 'printable']);
@@ -111,6 +113,7 @@ $router->group(['middleware' => ['auth', 'role:vice-chancellor,super-admin']], s
 
 $router->group(['middleware' => ['auth']], static function ($router): void {
     $router->get('/requests', [AppointmentController::class, 'queue'], ['can:appointments.view']);
+    $router->get('/messages', [VisitorMessageController::class, 'index'], ['can:appointments.view']);
 
     $router->get('/appointments', [AppointmentController::class, 'index'], ['can:appointments.view']);
     $router->get('/appointments/export', [AppointmentController::class, 'export'], ['can:reports.export']);
@@ -122,6 +125,7 @@ $router->group(['middleware' => ['auth']], static function ($router): void {
     $router->get('/appointments/{id:int}/edit', [AppointmentController::class, 'edit'], ['can:appointments.edit']);
     $router->post('/appointments/{id:int}', [AppointmentController::class, 'update'], ['can:appointments.edit']);
     $router->get('/appointments/{id:int}/print', [AppointmentController::class, 'printSheet'], ['can:appointments.view']);
+    $router->post('/appointments/{id:int}/messages', [VisitorMessageController::class, 'reply'], ['can:appointments.view', 'throttle:30,600']);
     $router->get('/appointments/{id:int}/pdf', [AppointmentController::class, 'pdf'], ['can:appointments.view']);
 
     // Modal panels loaded over AJAX

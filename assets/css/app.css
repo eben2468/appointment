@@ -8282,3 +8282,31 @@ a.schedule__item:hover .schedule__card { border-color: var(--navy-300); box-shad
 .portal__nav a:hover { background: rgba(255, 255, 255, .14); }
 .portal__signin { border-color: rgba(255, 255, 255, .8); }
 .portal__signin:hover { color: #1E3A8A; }
+
+/* ==========================================================================
+   Visitor messages — conversation thread (tracking page and staff record)
+   ========================================================================== */
+.msg-thread { display: flex; flex-direction: column; gap: .7rem; }
+.msg {
+    max-width: 88%;
+    padding: .7rem .9rem;
+    border: 1px solid var(--line-soft, #E5E7EB);
+    border-radius: 12px;
+    background: #fff;
+}
+.msg--visitor { align-self: flex-start; background: #F8FAFC; border-top-left-radius: 4px; }
+.msg--office  { align-self: flex-end;   background: #EEF2FB; border-color: #C9D4EE; border-top-right-radius: 4px; }
+.msg.is-new   { box-shadow: inset 3px 0 0 #1E3A8A; }
+.msg__meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+    font-size: .78rem; color: var(--ink-3, #64748B); margin-bottom: .3rem;
+}
+.msg__meta strong { color: var(--ink-1, #0F172A); font-weight: 600; }
+.msg__body { font-size: .92rem; line-height: 1.55; overflow-wrap: anywhere; }
+.msg-quote {
+    margin: 0; padding: .6rem .85rem;
+    border-left: 3px solid #1E3A8A; background: #F5F7FC; border-radius: 0 8px 8px 0;
+    font-size: .9rem; color: var(--ink-2, #334155);
+}
+.msg-prompt { border-color: #C9D4EE; box-shadow: 0 0 0 3px rgba(30,58,138,.08); }
+@media (max-width: 600px) { .msg { max-width: 100%; } }

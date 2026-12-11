@@ -8,6 +8,9 @@
  * @var int         $rescheduleNoticeHours
  * @var float       $hoursAway
  * @var string|null $qrSvg
+ * @var array       $messages
+ * @var bool        $canMessage
+ * @var bool        $awaitingAnswer
  */
 
 use App\Core\Csrf;
@@ -89,6 +92,60 @@ $closed    = in_array($appointment['status'], ['completed', 'declined', 'cancell
 
     <div class="grid grid--sidebar-right">
         <div class="stack">
+            <?php if (!empty($awaitingAnswer) && !empty($canMessage)): ?>
+                <div class="card msg-prompt">
+                    <div class="card__head">
+                        <div>
+                            <h2>The office has suggested a new time</h2>
+                            <div class="card__head-note">Please let them know whether it suits you.</div>
+                        </div>
+                    </div>
+                    <div class="card__body stack">
+                        <p class="mb-0">
+                            <strong><?= Ui::e(Dates::humanDate((string) $appointment['appointment_date'])) ?></strong>
+                            at <strong><?= Ui::e(Dates::humanTime((string) $appointment['start_time'])) ?></strong>
+                            <?php if (!empty($appointment['original_date'])): ?>
+                                <span class="muted small">
+                                    (instead of <?= Ui::e(Dates::humanDate((string) $appointment['original_date'])) ?>
+                                    at <?= Ui::e(Dates::humanTime((string) $appointment['original_start_time'])) ?>)
+                                </span>
+                            <?php endif; ?>
+                        </p>
+                        <?php if (!empty($appointment['reschedule_reason'])): ?>
+                            <blockquote class="msg-quote"><?= nl2br(Ui::e((string) $appointment['reschedule_reason'])) ?></blockquote>
+                        <?php endif; ?>
+
+                        <div class="row" style="flex-wrap:wrap;gap:.6rem;align-items:flex-start">
+                            <form method="post" action="<?= Ui::e(Url::to('/appointment/track/' . $appointment['public_token'] . '/message')) ?>" data-loading>
+                                <?= Csrf::field() ?>
+                                <input type="hidden" name="kind" value="accepted">
+                                <button type="submit" class="btn btn--primary">
+                                    <?= Ui::icon('check-circle') ?><span>Yes, this time suits me</span>
+                                </button>
+                            </form>
+
+                            <details style="flex:1 1 16rem">
+                                <summary class="btn btn--secondary" style="width:fit-content">
+                                    <?= Ui::icon('calendar-x') ?><span>It doesn&rsquo;t suit me</span>
+                                </summary>
+                                <form method="post" action="<?= Ui::e(Url::to('/appointment/track/' . $appointment['public_token'] . '/message')) ?>" class="mt-3" data-loading>
+                                    <?= Csrf::field() ?>
+                                    <input type="hidden" name="kind" value="declined">
+                                    <?= Ui::field('message', 'Tell the office why, or suggest another time', 'textarea', [
+                                        'required'  => true,
+                                        'rows'      => 3,
+                                        'maxlength' => 2000,
+                                    ]) ?>
+                                    <button type="submit" class="btn btn--primary">
+                                        <?= Ui::icon('send') ?><span>Send to the office</span>
+                                    </button>
+                                </form>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <div class="card">
                 <div class="card__head">
                     <h2>Appointment details</h2>
@@ -154,6 +211,53 @@ $closed    = in_array($appointment['status'], ['completed', 'declined', 'cancell
                     </dl>
                 </div>
             </div>
+
+            <?php if (!empty($canMessage) || !empty($messages)): ?>
+                <div class="card" id="messages">
+                    <div class="card__head">
+                        <div>
+                            <h2>Messages with the office</h2>
+                            <div class="card__head-note">Write to the office here instead of replying by email. Their answers appear on this page too.</div>
+                        </div>
+                    </div>
+                    <div class="card__body stack">
+                        <?php if (!empty($messages)): ?>
+                            <div class="msg-thread">
+                                <?php foreach ($messages as $msg): ?>
+                                    <div class="msg msg--<?= $msg['sender'] === 'office' ? 'office' : 'visitor' ?>">
+                                        <div class="msg__meta">
+                                            <strong><?= $msg['sender'] === 'office' ? Ui::e((string) Settings::officeName()) : 'You' ?></strong>
+                                            <span class="dot-sep">·</span>
+                                            <?= Ui::e(Dates::humanStamp((string) $msg['created_at'])) ?>
+                                            <?php if ($msg['kind'] === 'accepted'): ?>
+                                                <span class="badge badge--ok">Accepted the time</span>
+                                            <?php elseif ($msg['kind'] === 'declined'): ?>
+                                                <span class="badge badge--warn">Time does not suit</span>
+                                            <?php endif; ?>
+                                        </div>
+                                        <div class="msg__body"><?= nl2br(Ui::e((string) $msg['body'])) ?></div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php if (!empty($canMessage)): ?>
+                            <form method="post" action="<?= Ui::e(Url::to('/appointment/track/' . $appointment['public_token'] . '/message')) ?>" data-loading>
+                                <?= Csrf::field() ?>
+                                <input type="hidden" name="kind" value="message">
+                                <?= Ui::field('message', empty($messages) ? 'Send a message to the office' : 'Reply to the office', 'textarea', [
+                                    'required'  => true,
+                                    'rows'      => 3,
+                                    'maxlength' => 2000,
+                                ]) ?>
+                                <button type="submit" class="btn btn--primary">
+                                    <?= Ui::icon('send') ?><span>Send message</span>
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
 
             <?php if ($canCancel || $canReschedule): ?>
                 <div class="card">
